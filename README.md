@@ -4,38 +4,47 @@ Jev-BAH: Budget-Aware Hybrid Retrieval for Cost-Efficient Agent Skill Selection
 Samson Liu, University of Alberta, ORCID 0009-0004-8868-022X
 Software version 1.0.0rc5. Frozen research algorithms: release V9.8.2.
 
-Contents
+## Contents
 
-```text
-   1. Jev-BAH                     9. Local experiments
-   2. Architecture               10. Remote execution
-   3. Project structure          11. Experiment results
-   4. System requirements        12. Reproducing the research
-   5. Installation               13. Testing
-   6. Quick start                14. Troubleshooting
-   7. Graphical interface        15. Citation
-   8. Dataset and model setup    16. Licence
-```
+1. [Jev-BAH](#1-jev-bah)
+2. [Architecture](#2-architecture)
+3. [Project structure](#3-project-structure)
+4. [System requirements](#4-system-requirements)
+5. [Installation](#5-installation)
+6. [Quick start](#6-quick-start)
+7. [Graphical interface](#7-graphical-interface)
+8. [Dataset and model setup](#8-dataset-and-model-setup)
+9. [Local experiments](#9-local-experiments)
+10. [Remote execution](#10-remote-execution)
+11. [Experiment results](#11-experiment-results)
+12. [Reproducing the research](#12-reproducing-the-research)
+13. [Testing](#13-testing)
+14. [Troubleshooting](#14-troubleshooting)
+15. [Citation](#15-citation)
+16. [Licence](#16-licence)
 
-A step-by-step operating manual is in USER_GUIDE.txt.
+A step-by-step operating manual is in [USER_GUIDE.txt](USER_GUIDE.txt).
 
+## 1. Jev-BAH
 
-1. JEV-BAH
-----------
 An agent that has access to a large library of skills must choose the skill that fits each user request. Jev-BAH
 studies when a paid decision model is worth calling for this choice, and records exactly what each choice costs.
 
-Candidate generation. For each task, hybrid retrieval ranks the SkillRet skill corpus twice: BM25 lexical ranking
+### Candidate generation
+
+For each task, hybrid retrieval ranks the SkillRet skill corpus twice: BM25 lexical ranking
 (k1 1.2, b 0.75) and dense ranking with the MiniLM-L6-v2 sentence encoder. The two rankings complement each other:
 BM25 rewards exact terms, the dense encoder rewards paraphrases. Reciprocal Rank Fusion (k 60, depth 100) merges
 them into one ranking, and the top 20 skills form the candidate set.
 
-Routing. Two actions are available for every task:
+### Routing
 
-```text
-  RAG   take the first candidate of the fused ranking (no API request)
-  Jev   send the task and its 20 candidates to the TypeSafe Jev model (jev-1.14.0) in one paid request
-```
+Two actions are available for every task:
+
+| Action | Description |
+| --- | --- |
+| RAG | Take the first candidate of the fused ranking (no API request). |
+| Jev | Send the task and its 20 candidates to the TypeSafe Jev model (`jev-1.14.0`) in one paid request. |
 
 The deployed policy is the Agreement Gate: when the BM25 and dense rankings agree on the first candidate, the task
 is answered by RAG; otherwise Jev is called. The research code also evaluates value-of-computation (VOC) policies:
@@ -43,18 +52,22 @@ a model calibrated on CALIBRATION_600 estimates, per task, the expected gain of 
 and latency expressed in the same unit, and calls Jev only when that value is positive (myopic) or when its 10th
 bootstrap percentile is positive (risk-aware). VOC policies are compared with the gate at matched budgets.
 
-Budget accounting. Every paid request is reserved at its worst-case price before it is sent and settled from the
+### Budget accounting
+
+Every paid request is reserved at its worst-case price before it is sent and settled from the
 provider's token count afterwards, in a local SQLite ledger. A request with an unknown outcome stops the run and is
 never retried. Fake Provider runs use a separate ledger and never send a request.
 
-Reproducibility. The algorithm package (research_core/src/jev_bah) is shipped byte-identical to the frozen research
+### Reproducibility
+
+The algorithm package (research_core/src/jev_bah) is shipped byte-identical to the frozen research
 release, and its file hashes are bound to the calibrated model and to the FRESH_1000 preregistration. The per-task
 records of the three historical live rounds are included, so the reported analyses can be recomputed without an
 API key. New experiments run the same frozen pipeline with the Fake Provider (synthetic responses, no cost) or
 against the live API (paid, with your own key).
 
 
-## 2. ARCHITECTURE
+## 2. Architecture
 
 ```text
   User task (SkillRet query)
@@ -86,7 +99,7 @@ Offline reproduction starts after Phase B: it reads the stored per-task records 
 recomputes routes, evaluations and statistics. It sends no request.
 
 
-## 3. PROJECT STRUCTURE
+## 3. Project structure
 
 ```text
   Jev-BAH/
@@ -185,7 +198,7 @@ data/
 tests/                      application tests; fixtures/ holds the sanitized FRESH_1000 event log and receipt
 
 
-## 4. SYSTEM REQUIREMENTS
+## 4. System requirements
 
 ```text
   Python      3.10, 3.11 or 3.12 (3.13 is not supported: no numpy 1.26.4 build)
@@ -196,7 +209,6 @@ tests/                      application tests; fixtures/ holds the sanitized FRE
 ```
 
 
-
 ```text
   Use case                     Packages              Data                                 Network
   Offline reproduction         core                  included                             none
@@ -205,7 +217,6 @@ tests/                      application tests; fixtures/ holds the sanitized FRE
   Live Experiment              core + realdata       SkillRet split + MiniLM (user)       api.typesafe.ai, paid key
   Remote execution             core on this computer, OpenSSH client; Python 3.10-3.12 with venv on the server
 ```
-
 
 
 ```text
@@ -220,8 +231,7 @@ tests/                      application tests; fixtures/ holds the sanitized FRE
 ```
 
 
-
-## 5. INSTALLATION
+## 5. Installation
 Jev-BAH runs from its source folder. The installers create ./.venv inside that folder; nothing is installed system
 wide, and pip install . is not used (pyproject.toml declares no installable package).
 
@@ -269,7 +279,7 @@ Check the installation
 On Debian or Ubuntu, install the python3-tk package for the GUI.
 
 
-## 6. QUICK START
+## 6. Quick start
 
 ```text
   ./launch.sh                                            open the GUI (Windows: launch.bat)
@@ -284,7 +294,7 @@ TESTED_WITH_FAKE_PROVIDER" and prints its run folder. Outputs go to ~/Jev-BAH-Pu
 JEVBAH_OUTPUT is set.
 
 
-## 7. GRAPHICAL INTERFACE
+## 7. Graphical interface
 The left sidebar lists the pages, a Theme selector and the current run state.
 
 Home
@@ -378,8 +388,7 @@ First run: a 10-task Fake Provider experiment
 ```
 
 
-
-## 8. DATASET AND MODEL SETUP
+## 8. Dataset and model setup
 Offline reproduction and synthetic Fake runs need no download. SkillRet candidates and Live runs need:
 
 
@@ -391,7 +400,6 @@ Offline reproduction and synthetic Fake runs need no download. SkillRet candidat
     train split  data/queries/train.jsonl (54.3 MB), data/skills/train.jsonl (187.9 MB) CALIBRATION_600
     Expected layout: <folder>/data/queries/<split>.jsonl and <folder>/data/skills/<split>.jsonl
 ```
-
 
 
 ```text
@@ -425,7 +433,7 @@ App-data folder: macOS ~/Library/Application Support/Jev-BAH-Public; Windows %AP
 ~/.local/share/jev-bah-public. Override with JEVBAH_HOME.
 
 
-## 9. LOCAL EXPERIMENTS
+## 9. Local experiments
 Experiment mode decides which tasks run; the provider decides who answers the Jev requests.
 
 
@@ -436,14 +444,12 @@ Experiment mode decides which tasks run; the provider decides who answers the Je
 ```
 
 
-
 ```text
   Provider              Behaviour
   Fake Provider         synthetic responses through the official SDK's mock transport; no network, no cost;
                         results are labelled SYNTHETIC
   Live Experiment       real requests to jev-1.14.0 with your key; paid; results are labelled LIVE
 ```
-
 
 
 ```text
@@ -490,88 +496,32 @@ Live Experiment
 ```
 
 
-
-## 10. REMOTE EXECUTION
+## 10. Remote execution
 Runs can execute on your own Linux server over SSH. This computer needs the OpenSSH client; the server needs Python
 3.10-3.12 with venv. The example values below are placeholders.
 
 
-```text
-  1. SSH connection: Server Configuration, Server: Hostname / IP server.example.org, SSH Port 22, Username
-     researcher. Alternatively set SSH Config Host to a Host entry of your ~/.ssh/config.
-  2. Authentication: agent (ssh-agent), key (SSH Key File, the path to your private key; the key is read only by
-     ssh), config (SSH Config Host) or interactive (password or one-time code in a dialog).
-  3. Host key: Test Connection shows the server's key fingerprint; compare it with the server's real fingerprint
-     and confirm. The key is stored in the app's own known_hosts file; a changed key is refused.
-  4. Remote Working Directory: a dedicated folder, for example ~/jevbah-work. It must be empty or created by this
-     app; existing folders with other content are never overwritten.
-  5. Remote Python: the interpreter used to create the server environment, for example python3.
-  6. CPU Threads and Device: threads for the run; cuda reserves a GPU (GPU Device ID) but the frozen encoder runs
-     on the CPU.
-  7. Process Mode decides how the run stays alive:
-  8.   Persistent SSH (default): the run lives inside one SSH connection that the app keeps open. Select it for
-       servers that end every process when a session closes. Closing the app or losing the connection stops the
-       run.
-  9.   Detached Process: the run continues after the session ends. Available after Check Process Modes has
-       verified that the server keeps such processes alive.
-```
+1. SSH connection: Server Configuration, Server: Hostname / IP server.example.org, SSH Port 22, Username researcher. Alternatively set SSH Config Host to a Host entry of your ~/.ssh/config.
+2. Authentication: agent (ssh-agent), key (SSH Key File, the path to your private key; the key is read only by ssh), config (SSH Config Host) or interactive (password or one-time code in a dialog).
+3. Host key: Test Connection shows the server's key fingerprint; compare it with the server's real fingerprint and confirm. The key is stored in the app's own known_hosts file; a changed key is refused.
+4. Remote Working Directory: a dedicated folder, for example ~/jevbah-work. It must be empty or created by this app; existing folders with other content are never overwritten.
+5. Remote Python: the interpreter used to create the server environment, for example python3.
+6. CPU Threads and Device: threads for the run; cuda reserves a GPU (GPU Device ID) but the frozen encoder runs on the CPU.
+7. Process Mode decides how the run stays alive:
+   - Persistent SSH (default): the run lives inside one SSH connection that the app keeps open. Select it for servers that end every process when a session closes. Closing the app or losing the connection stops the run.
+   - Detached Process: the run continues after the session ends. Available after Check Process Modes has verified that the server keeps such processes alive.
+   - SLURM: submitted with sbatch using SLURM Partition, SLURM Account, SLURM Time Limit, SLURM Memory and SLURM GPUs. Tested with stub commands only.
+8. Connection: Test Connection, then Connect. Refresh Resources lists OS, Python, CPU, RAM, disk, GPU, the working folder and the scheduler.
+9. Deployment: Deploy uploads this release (no keys, .env, .venv, logs or ledgers) and checks every file hash; Update deploys a new version; Check Environment and Verify report the deployed version and mismatches.
+10. Install Dependencies creates `<working directory>/venv` on the server and installs the pinned requirements (no sudo; the server's Python is not changed).
+11. Data: Upload Local Copies sends your verified SkillRet split and MiniLM files; or Download SkillRet and Download Model fetch the pinned files on the server; or enter Remote SkillRet Folder and Remote Model Folder for copies already on the server.
+12. Remote Data, Check verifies the server copies by SHA-256.
+13. Experiment page: set the mode, provider and candidates, Execution: Remote (Server Configuration), then Review Plan. A Live run on the server needs Remote API Credential: server_env (the key in Server Variable Name on the server, preferred) or session_key (this session's key, sent over the SSH connection's standard input with your consent for each run).
+14. Live Monitor: Start Run submits the run once. Progress comes from server heartbeats; Refresh asks for the current state and Reconnect reattaches after a network interruption. A lost connection never resubmits.
+15. Stop asks the server to stop this job; only this job's own process is signalled.
+16. Download Results copies the run folder to `<Output>/remote-<job id>/` and checks it against the server's manifest. A mismatch is set aside as .REJECTED; a file that contains a key is set aside as .QUARANTINED.
 
- 10.   SLURM: submitted with sbatch using SLURM Partition, SLURM Account, SLURM Time Limit, SLURM Memory and
-
-```text
-       SLURM GPUs. Tested with stub commands only.
-```
-
- 11. Connection: Test Connection, then Connect. Refresh Resources lists OS, Python, CPU, RAM, disk, GPU, the
-
-```text
-     working folder and the scheduler.
-```
-
- 12. Deployment: Deploy uploads this release (no keys, .env, .venv, logs or ledgers) and checks every file hash;
-
-```text
-     Update deploys a new version; Check Environment and Verify report the deployed version and mismatches.
-```
-
- 13. Install Dependencies creates <working directory>/venv on the server and installs the pinned requirements
-
-```text
-     (no sudo; the server's Python is not changed).
-```
-
- 14. Data: Upload Local Copies sends your verified SkillRet split and MiniLM files; or Download SkillRet and
-
-```text
-     Download Model fetch the pinned files on the server; or enter Remote SkillRet Folder and Remote Model
-     Folder for copies already on the server.
-```
-
- 15. Remote Data, Check verifies the server copies by SHA-256.
- 16. Experiment page: set the mode, provider and candidates, Execution: Remote (Server Configuration), then
-
-```text
-     Review Plan. A Live run on the server needs Remote API Credential: server_env (the key in Server Variable
-     Name on the server, preferred) or session_key (this session's key, sent over the SSH connection's standard
-     input with your consent for each run).
-```
-
- 17. Live Monitor: Start Run submits the run once. Progress comes from server heartbeats; Refresh asks for the
-
-```text
-     current state and Reconnect reattaches after a network interruption. A lost connection never resubmits.
-```
-
- 18. Stop asks the server to stop this job; only this job's own process is signalled.
- 19. Download Results copies the run folder to <Output>/remote-<job id>/ and checks it against the server's
-
-```text
-     manifest. A mismatch is set aside as .REJECTED; a file that contains a key is set aside as .QUARANTINED.
-```
-
-
-
-## 11. EXPERIMENT RESULTS
+## 11. Experiment results
 Runs are written to ~/Jev-BAH-Public-Runs (change with --output, JEVBAH_OUTPUT or the Output field).
 
 Run folder public-<fake|live>-<round or CUSTOM>-<UTC time>-<id>/
@@ -612,7 +562,7 @@ Release integrity: FILE_MANIFEST.csv and SHA256SUMS cover every file of this rep
 python3 tools/release_manifest.py verify.
 
 
-## 12. REPRODUCING THE RESEARCH
+## 12. Reproducing the research
 
 ```text
   .venv/bin/python run.py --offline --no-color
@@ -652,7 +602,7 @@ preregistered experiment: the FRESH_1000 tasks are already exposed. REPRODUCIBIL
 settings and maps each proposition of the manuscript to code and checks.
 
 
-## 13. TESTING
+## 13. Testing
 
 ```text
   .venv/bin/python -m pytest tests                                        application tests
@@ -679,7 +629,7 @@ the manifests do not list, such as an accidentally copied source tree, and on an
 After an intended change, run python3 tools/release_manifest.py write, then verify again.
 
 
-## 14. TROUBLESHOOTING
+## 14. Troubleshooting
 
 ```text
   LOCAL_DEPENDENCIES_MISSING: numpy ...      the Python in use lacks the core packages. Run ./install.sh
@@ -715,7 +665,7 @@ After an intended change, run python3 tools/release_manifest.py write, then veri
 Error dialogs show "What to do:" with the next step for these codes.
 
 
-## 15. CITATION
+## 15. Citation
 Cite the software with the metadata in CITATION.cff (GitHub: "Cite this repository"):
 
 
@@ -729,7 +679,7 @@ Selection", is not yet published; CITATION.cff will be updated with its publicat
 SkillRet benchmark and the all-MiniLM-L6-v2 model.
 
 
-## 16. LICENCE
+## 16. Licence
 The original Jev-BAH source code, scripts, tests and documentation are licensed under the Apache License 2.0
 (LICENSE, NOTICE.txt). Third-party packages, the SkillRet and SRA-Bench data, the MiniLM model and the TypeSafe API
 keep their own licences and terms; see THIRD_PARTY_NOTICES.txt.
