@@ -8,7 +8,7 @@ from jevbah_public import RELEASE_ROOT
 from jevbah_public.paths import safe_child, is_within, writable_dir
 from jevbah_public import datasets as D
 
-TEXT_SUFFIXES = {".py", ".txt", ".json", ".yaml", ".yml", ".toml", ".sh", ".bat", ".csv", ".jsonl", ".cfg"}
+TEXT_SUFFIXES = {".py", ".txt", ".md", ".json", ".yaml", ".yml", ".toml", ".sh", ".bat", ".csv", ".jsonl", ".cfg"}
 
 
 def shipped_files():
@@ -64,8 +64,9 @@ def test_download_plan_is_pinned():
     assert all(D.SKILLRET_COMMIT in i["url"] for i in plan) and all(len(i["sha256"]) == 64 for i in plan)
 
 
-def test_release_contains_no_markdown_pickle_or_os_junk():
-    bad = [rel for p, rel in shipped_files() if p.suffix.lower() in (".md", ".markdown", ".pkl", ".pickle", ".joblib")
+def test_release_contains_only_readme_markdown_and_no_pickle_or_os_junk():
+    bad = [rel for p, rel in shipped_files() if (p.suffix.lower() in (".md", ".markdown") and rel != "README.md")
+           or p.suffix.lower() in (".pkl", ".pickle", ".joblib")
            or p.name in (".DS_Store", "Thumbs.db", "desktop.ini") or p.name.startswith("._")]
     assert bad == []
 

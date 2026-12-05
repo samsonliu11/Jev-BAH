@@ -49,7 +49,7 @@ def bundle_files(root: Path = RELEASE_ROOT) -> dict[str, Path]:
     """Public release files to upload; environments, keys, logs, ledgers and caches are never included."""
     out = {}
     for p in sorted(root.iterdir()):
-        if p.is_file() and not p.is_symlink() and p.suffix in BUNDLE_SUFFIXES and not _refused(p.name):
+        if p.is_file() and not p.is_symlink() and (p.suffix in BUNDLE_SUFFIXES or p.name == "README.md") and not _refused(p.name):
             out[p.name] = p
     for top in BUNDLE_DIRS:
         for base, dirs, names in os.walk(root / top):

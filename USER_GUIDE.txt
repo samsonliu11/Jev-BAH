@@ -1,7 +1,7 @@
 JEV-BAH USER GUIDE
 ==================
 
-This guide operates Jev-BAH 1.0.0rc5 step by step. README.txt explains the method and the source layout.
+This guide operates Jev-BAH 1.0.0rc5 step by step. README.md explains the method and the source layout.
 Commands are for macOS and Linux; on Windows use install.bat, launch.bat and .venv\Scripts\python.exe.
 
   Workflow A   Offline reproduction           no data download, no API key, no cost

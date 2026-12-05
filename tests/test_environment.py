@@ -46,7 +46,7 @@ def test_supported_python_range_is_consistent():
         text = (root / name).read_text()
         assert "(3.12 3.11 3.10)" in text and "py -3 " not in text, name
     assert "(3,10) <= sys.version_info[:2] <= (3,12)" in (root / "install.bat").read_text()
-    for name in ("requirements.txt", "README.txt", "INSTALLATION.txt"):
+    for name in ("requirements.txt", "README.md", "INSTALLATION.txt"):
         text = (root / name).read_text()
         assert "3.10-3.13" not in text and "3.10 or newer" not in text and "3.12" in text, name
     assert _python_row({"python": "3.13.1", "python_ok": True, "python_in_pinned_range": False})[0] == "warn"

@@ -62,7 +62,7 @@ SERVER_PATTERNS = {
     "hard-coded IPv4 address": re.compile(r"\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b"),
     "remote worker": re.compile(r"\b(hca_worker|remote_worker|research-execute|stage_release)\b"),
 }
-SCAN_SUFFIXES = {".py", ".sh", ".bat", ".json", ".yaml", ".yml", ".toml", ".txt", ".cfg", ".ini"}
+SCAN_SUFFIXES = {".md", ".py", ".sh", ".bat", ".json", ".yaml", ".yml", ".toml", ".txt", ".cfg", ".ini"}
 SCAN_EXEMPT = {"jevbah_public/environment.py", "tests/test_environment.py"}
 IP_ALLOW = {"127.0.0.1", "0.0.0.0"}
 #reviewed findings
@@ -176,7 +176,7 @@ def _category(rel: str, pattern: str) -> str:
         return "hardcoded_private_server"
     if rel.startswith(OPTIONAL_REMOTE):
         return "optional_remote_execution"
-    if rel.startswith("research_core/") or rel.endswith(".txt"):
+    if rel.startswith("research_core/") or rel.endswith(".txt") or rel == "README.md":
         return "third_party_reference"
     return "mandatory_remote_dependency"
 

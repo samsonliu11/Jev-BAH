@@ -147,7 +147,7 @@ def test_askpass_refuses_host_key_questions(monkeypatch):
 #bundle and download safety
 def test_bundle_excludes_private_files(tmp_path):
     root = tmp_path / "rel"
-    for rel in ("run.py", "README.txt", "jevbah_public/a.py", "research_core/src/x.py", "research_core/src/x.py.sha256",
+    for rel in ("run.py", "README.md", "jevbah_public/a.py", "research_core/src/x.py", "research_core/src/x.py.sha256",
                 "research_core/tests/test_x.py", ".env", ".env.local", "jevbah_public/.env", "id_ed25519", "jevbah_public/key.pem",
                 ".venv/lib/site.py", "jevbah_public/__pycache__/a.cpython-312.pyc", "data/ledger.sqlite", "data/run.log",
                 "jevbah_public/remote/known_hosts", "notes.md", "research_core/index_cache/v.npy"):
@@ -155,7 +155,7 @@ def test_bundle_excludes_private_files(tmp_path):
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text("x")
     got = set(C.bundle_files(root))
-    assert got == {"run.py", "README.txt", "jevbah_public/a.py", "research_core/src/x.py", "research_core/src/x.py.sha256",
+    assert got == {"run.py", "README.md", "jevbah_public/a.py", "research_core/src/x.py", "research_core/src/x.py.sha256",
                    "research_core/tests/test_x.py"}
 
 

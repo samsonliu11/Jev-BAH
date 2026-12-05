@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "Jev-BAH"
 version = "1.0.0rc5"
 description = "Jev-BAH: Budget-Aware Hybrid Retrieval for Cost-Efficient Agent Skill Selection"
-readme = "README.txt"
+readme = "README.md"
 requires-python = ">=3.10,<3.13"
 authors = [{ name = "Samson Liu" }]
 license = "Apache-2.0"

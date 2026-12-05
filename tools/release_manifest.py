@@ -85,7 +85,7 @@ def category(rel: str) -> str:
             return "CITATION"
         if rel in (".gitignore", ".gitattributes", "pyproject.toml", "requirements.txt"):
             return "PACKAGING"
-        if rel.endswith(".txt"):
+        if rel.endswith(".txt") or rel == "README.md":
             return "DOCUMENTATION"
         if rel in ("run.py", "app.py"):
             return "PUBLIC_SOURCE"

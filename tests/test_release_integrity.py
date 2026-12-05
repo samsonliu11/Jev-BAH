@@ -24,7 +24,7 @@ def mini(tmp_path):
     root = tmp_path / "release"
     (root / "jevbah_public").mkdir(parents=True)
     (root / "jevbah_public/__init__.py").write_text("x = 1\n")
-    (root / "README.txt").write_text("readme\n")
+    (root / "README.md").write_text("readme\n")
     shutil.copytree(RESEARCH_CORE / "src", root / "research_core/src",
                     ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
     (root / "research_core/protocol").mkdir()
@@ -68,10 +68,10 @@ def test_registered_duplicate_tree_still_fails(mini):
 
 
 def test_missing_modified_and_resized_files_are_detected(mini):
-    (mini / "README.txt").unlink()
+    (mini / "README.md").unlink()
     (mini / "jevbah_public/__init__.py").write_text("x = 2\n")
     result = RM.verify(mini)
-    assert errors_matching(result, "missing file: README.txt")
+    assert errors_matching(result, "missing file: README.md")
     assert errors_matching(result, "modified file (SHA-256 differs from SHA256SUMS): jevbah_public/__init__.py")
     assert errors_matching(result, "modified file (SHA-256 differs from FILE_MANIFEST.csv): jevbah_public/__init__.py")
     (mini / "jevbah_public/__init__.py").write_text("x = 100\n")
@@ -82,7 +82,7 @@ def test_wrong_sha256_value_in_manifest_is_detected(mini):
     text = (mini / "FILE_MANIFEST.csv").read_text()
     h = hashlib.sha256(b"readme\n").hexdigest()
     (mini / "FILE_MANIFEST.csv").write_text(text.replace(h, "0" * 64))
-    assert errors_matching(RM.verify(mini), "modified file (SHA-256 differs from FILE_MANIFEST.csv): README.txt")
+    assert errors_matching(RM.verify(mini), "modified file (SHA-256 differs from FILE_MANIFEST.csv): README.md")
 
 
 @pytest.mark.parametrize("line", ["{h}  ../outside.txt", "{h}  /etc/passwd", "{h}  a//b.txt", "{h}  .git/config",
@@ -106,7 +106,7 @@ def test_duplicate_manifest_entries_are_rejected(mini):
 
 
 def test_symlinks_are_rejected(mini):
-    os.symlink(mini / "README.txt", mini / "link.txt")
+    os.symlink(mini / "README.md", mini / "link.txt")
     assert errors_matching(RM.verify(mini), "symlink not allowed: link.txt")
 
 
