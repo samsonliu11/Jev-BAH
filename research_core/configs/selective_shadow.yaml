@@ -1,0 +1,8 @@
+schema: jev-bah-v9-selective-shadow-1
+mode: SHADOW_ONLY
+calibrated_model: null
+ood_model: null
+allowed_runtime_action: RAG_ONLY
+actions: [RAG_ONLY, JEV_RERANK, JEV_VERIFY, ABSTAIN]
+paid_api_allowed: false
+

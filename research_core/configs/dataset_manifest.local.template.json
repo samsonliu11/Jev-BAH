@@ -1,0 +1,8 @@
+{
+  "schema": "jev-bah-public-dataset-manifest-1",
+  "skillret_source": "<path chosen in the app: folder containing data/queries/test.jsonl and data/skills/test.jsonl>",
+  "dense_model_root": "<path chosen in the app: local all-MiniLM-L6-v2 folder with manifest.json>",
+  "skillret_commit": "2952a620e1ed7cd7037934d96ac918f44da03e1e",
+  "opaque_namespace": "jev-bah-v6-skillret-skill-1",
+  "gold_timing": "post_selection_only"
+}

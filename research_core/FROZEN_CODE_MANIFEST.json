@@ -1,0 +1,963 @@
+{
+ "counts": {
+  "CHANGED_UNEXPLAINED": 0,
+  "PATCHED": 5,
+  "RENAMED": 2,
+  "VERBATIM": 106,
+  "ADDED": 3
+ },
+ "excluded_source_files": [
+  {
+   "file": "src/jev_bah/calibrated/authorization.py",
+   "reason": "SSH-signature authorization for the research-server worker: replaced by local user authorization"
+  },
+  {
+   "file": "src/jev_bah/calibrated/service.py",
+   "reason": "research-server execution service (SSH worker, canonical research-server ledger, signing scope): replaced by jevbah_public.engine"
+  },
+  {
+   "file": "src/jev_bah/voc/r7_data.py",
+   "reason": "loader for private R7 pilot evidence on the research server; not imported by any public module"
+  },
+  {
+   "file": "configs/dataset_manifest.json",
+   "reason": "absolute research-server paths; replaced by a local template"
+  },
+  {
+   "file": "configs/r3_single_operator_policy.json",
+   "reason": "research-server worker policy"
+  },
+  {
+   "file": "configs/r3_worker_sha256",
+   "reason": "research-server worker pin"
+  },
+  {
+   "file": "protocol/FRESH_1000_PREREGISTRATION_V2.json",
+   "reason": "contains a private owner-approval record; a redacted public copy is generated instead"
+  },
+  {
+   "file": "protocol/FRESH_1000_PREREGISTRATION_V2.json.sha256",
+   "reason": "seal of the unredacted file (its value is kept in the redacted copy)"
+  },
+  {
+   "file": "protocol/V9_PROPOSED_AMENDMENT_LIM01.json",
+   "reason": "internal process document bound to research-server evidence"
+  },
+  {
+   "file": "protocol/V9_AMENDMENT_R1_OUTPUT_TOKEN_RESERVATION.json",
+   "reason": "internal process document bound to research-server diagnostics"
+  },
+  {
+   "file": "protocol/V9_R2_INPUT_ONLY_PILOT.json",
+   "reason": "historical pilot protocol (not part of the paper rounds)"
+  },
+  {
+   "file": "protocol/V9_R3_AUTONOMOUS_PILOT.json",
+   "reason": "historical pilot protocol"
+  },
+  {
+   "file": "protocol/V9_R4_DIRECT_LIVE.json",
+   "reason": "historical pilot protocol"
+  },
+  {
+   "file": "protocol/H2_REMEDIATION_V1_PROTOCOL.json",
+   "reason": "draft H2 protocol (never calibrated or executed)"
+  }
+ ],
+ "files": [
+  {
+   "current_sha256": "1e8128053e06afec444e15aadfedb3a7dbd2a10ad37a703e3023447b6163165f",
+   "original_sha256": "1e8128053e06afec444e15aadfedb3a7dbd2a10ad37a703e3023447b6163165f",
+   "path": "research_core/src/jev_bah/__init__.py",
+   "source": "V9.8.2/candidate/src/jev_bah/__init__.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "73f82cfd5cf6bdbeae4e6855121d227db1fa6fd7497dceff3f721712fa3deeec",
+   "original_sha256": "73f82cfd5cf6bdbeae4e6855121d227db1fa6fd7497dceff3f721712fa3deeec",
+   "path": "research_core/src/jev_bah/calibrated/__init__.py",
+   "source": "V9.8.2/candidate/src/jev_bah/calibrated/__init__.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "14add2883f522d716e10a97ac664c302214ef244bbe236be33ccaa36f08a440f",
+   "original_sha256": "14add2883f522d716e10a97ac664c302214ef244bbe236be33ccaa36f08a440f",
+   "path": "research_core/src/jev_bah/calibrated/confirmation.py",
+   "source": "V9.8.2/candidate/src/jev_bah/calibrated/confirmation.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "d846f804e4a732dd1f43540cabc08614f7f0c51361ac636e9a1c6b83f13f3d95",
+   "original_sha256": "d846f804e4a732dd1f43540cabc08614f7f0c51361ac636e9a1c6b83f13f3d95",
+   "path": "research_core/src/jev_bah/calibrated/confirmatory.py",
+   "source": "V9.8.2/candidate/src/jev_bah/calibrated/confirmatory.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "b8b2bc761b147aa41e31e74571996869f4213b82408661c9bb97ea94dbbbe624",
+   "original_sha256": "b8b2bc761b147aa41e31e74571996869f4213b82408661c9bb97ea94dbbbe624",
+   "path": "research_core/src/jev_bah/calibrated/evaluation.py",
+   "source": "V9.8.2/candidate/src/jev_bah/calibrated/evaluation.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "bfa7fed1b01b7e8ffd7f0c7f6cc80bb40c682468c2cb1f5ff199411456fd6359",
+   "original_sha256": "bfa7fed1b01b7e8ffd7f0c7f6cc80bb40c682468c2cb1f5ff199411456fd6359",
+   "path": "research_core/src/jev_bah/calibrated/fake.py",
+   "source": "V9.8.2/candidate/src/jev_bah/calibrated/fake.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "518dd8d9ab085f78b91f0b91fafcd7ae3ba82c6e1220cb8c0636803693a2be64",
+   "original_sha256": "518dd8d9ab085f78b91f0b91fafcd7ae3ba82c6e1220cb8c0636803693a2be64",
+   "path": "research_core/src/jev_bah/calibrated/figures.py",
+   "source": "V9.8.2/candidate/src/jev_bah/calibrated/figures.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "389a30698b05b045fa9e9466305aab19a90ff2316ca5f0a388a4e0999dcd7cf9",
+   "original_sha256": "389a30698b05b045fa9e9466305aab19a90ff2316ca5f0a388a4e0999dcd7cf9",
+   "path": "research_core/src/jev_bah/calibrated/independence.py",
+   "source": "V9.8.2/candidate/src/jev_bah/calibrated/independence.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "9d59a6b2ebdd97f485f59f3be6a007c2d5b75569fe0bf89057d2fefe67c68f87",
+   "original_sha256": "9d59a6b2ebdd97f485f59f3be6a007c2d5b75569fe0bf89057d2fefe67c68f87",
+   "path": "research_core/src/jev_bah/calibrated/models.py",
+   "source": "V9.8.2/candidate/src/jev_bah/calibrated/models.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "b36f5530b31de146095909730466c5479251118b34fda623477b8ee163188cd9",
+   "original_sha256": "b36f5530b31de146095909730466c5479251118b34fda623477b8ee163188cd9",
+   "path": "research_core/src/jev_bah/calibrated/pipeline.py",
+   "source": "V9.8.2/candidate/src/jev_bah/calibrated/pipeline.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "ac61fde72f3f66f7148527f56eae7c1bce07f9fe70c5cce7cfe456d47458cf02",
+   "original_sha256": "ac61fde72f3f66f7148527f56eae7c1bce07f9fe70c5cce7cfe456d47458cf02",
+   "path": "research_core/src/jev_bah/calibrated/protocol.py",
+   "source": "V9.8.2/candidate/src/jev_bah/calibrated/protocol.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "381eca12a0709fb39fcc6a05dbebf12f10f69bbb50be2c7a0b34faf3d9a216f1",
+   "original_sha256": "381eca12a0709fb39fcc6a05dbebf12f10f69bbb50be2c7a0b34faf3d9a216f1",
+   "path": "research_core/src/jev_bah/calibrated/rag.py",
+   "source": "V9.8.2/candidate/src/jev_bah/calibrated/rag.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "de2e01c8f7994e699730bb9b9ec804fa9a5e592361764815198c08bcdb4180c6",
+   "original_sha256": "de2e01c8f7994e699730bb9b9ec804fa9a5e592361764815198c08bcdb4180c6",
+   "path": "research_core/src/jev_bah/common.py",
+   "source": "V9.8.2/candidate/src/jev_bah/common.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "4b3765db7707000da2e532320c1e8671808990fc9c43f9c6857aa10c686aa74c",
+   "original_sha256": "4b3765db7707000da2e532320c1e8671808990fc9c43f9c6857aa10c686aa74c",
+   "path": "research_core/src/jev_bah/controller/__init__.py",
+   "source": "V9.8.2/candidate/src/jev_bah/controller/__init__.py",
+   "status": "VERBATIM"
+  },
+  {
+   "changes": [
+    {
+     "after_sha256": "496d36f008691ea1aa37096f0afa5561f8ffe3ff927bf7a8fdcd8006126d897a",
+     "before_sha256": "646d713c532dd87ff4a014470c7cabf99f5bf37578a23692b86925f14ef3f229",
+     "category": "PORTABILITY+SECURITY",
+     "reason": "research-server absolute path replaced by a local per-user default; the public engine binds a run-local subclass"
+    },
+    {
+     "after_sha256": "3f277331f8741f65e283ba3b186371c00473e5b834c3ac7c9a0a09d20b882b7c",
+     "before_sha256": "496d36f008691ea1aa37096f0afa5561f8ffe3ff927bf7a8fdcd8006126d897a",
+     "category": "PORTABILITY",
+     "reason": "import needed by the local default path"
+    }
+   ],
+   "current_sha256": "3f277331f8741f65e283ba3b186371c00473e5b834c3ac7c9a0a09d20b882b7c",
+   "original_sha256": "646d713c532dd87ff4a014470c7cabf99f5bf37578a23692b86925f14ef3f229",
+   "path": "research_core/src/jev_bah/controller/budget_guard.py",
+   "source": "V9.8.2/candidate/src/jev_bah/controller/budget_guard.py",
+   "status": "PATCHED"
+  },
+  {
+   "current_sha256": "4c47f3f3fb5efce060ae06a5e35521a83e1354c9a8991d94cfa9a97720e3cded",
+   "original_sha256": "4c47f3f3fb5efce060ae06a5e35521a83e1354c9a8991d94cfa9a97720e3cded",
+   "path": "research_core/src/jev_bah/controller/calibration.py",
+   "source": "V9.8.2/candidate/src/jev_bah/controller/calibration.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "b0fbe7ffcce81ab254dcfa0a9405142f76b0eb93b8690bff0571c726dfb1929e",
+   "original_sha256": "b0fbe7ffcce81ab254dcfa0a9405142f76b0eb93b8690bff0571c726dfb1929e",
+   "path": "research_core/src/jev_bah/controller/decision_gate.py",
+   "source": "V9.8.2/candidate/src/jev_bah/controller/decision_gate.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "deb91c8cbfbfe7c66683425af6d924e877c29eb05d74d1e54ce389ef7dd61769",
+   "original_sha256": "deb91c8cbfbfe7c66683425af6d924e877c29eb05d74d1e54ce389ef7dd61769",
+   "path": "research_core/src/jev_bah/controller/features.py",
+   "source": "V9.8.2/candidate/src/jev_bah/controller/features.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "c83147f943a4842ee1ee09c5d4995d42bfe1757dea5882edf13d9f6238033260",
+   "original_sha256": "c83147f943a4842ee1ee09c5d4995d42bfe1757dea5882edf13d9f6238033260",
+   "path": "research_core/src/jev_bah/controller/voc.py",
+   "source": "V9.8.2/candidate/src/jev_bah/controller/voc.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "07323d39f434e842be0b1782f954e271f2d1b99dffbb14af6db8da7306556e2f",
+   "original_sha256": "07323d39f434e842be0b1782f954e271f2d1b99dffbb14af6db8da7306556e2f",
+   "path": "research_core/src/jev_bah/evaluation/__init__.py",
+   "source": "V9.8.2/candidate/src/jev_bah/evaluation/__init__.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "f8319cb2d2f3fe1ccd4ad6850f4caddcac78862ff4483a7cd7d15bb17ab255ea",
+   "original_sha256": "f8319cb2d2f3fe1ccd4ad6850f4caddcac78862ff4483a7cd7d15bb17ab255ea",
+   "path": "research_core/src/jev_bah/evaluation/gold_semantics.py",
+   "source": "V9.8.2/candidate/src/jev_bah/evaluation/gold_semantics.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "e49daab3055d3676909ce30c698278167ca57d18618e65fadcb124b1b8444c6c",
+   "original_sha256": "e49daab3055d3676909ce30c698278167ca57d18618e65fadcb124b1b8444c6c",
+   "path": "research_core/src/jev_bah/evaluation/metrics.py",
+   "source": "V9.8.2/candidate/src/jev_bah/evaluation/metrics.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "c22fa9a5fbbe575869a5ea3d01b48ecc6474193533f030fedfc15126ad6dfd87",
+   "original_sha256": "c22fa9a5fbbe575869a5ea3d01b48ecc6474193533f030fedfc15126ad6dfd87",
+   "path": "research_core/src/jev_bah/evaluation/oracle_bounds.py",
+   "source": "V9.8.2/candidate/src/jev_bah/evaluation/oracle_bounds.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "8450f360570b14244a60e44d720f0d5127d6ee151a94ec04833730b44c74a778",
+   "original_sha256": "8450f360570b14244a60e44d720f0d5127d6ee151a94ec04833730b44c74a778",
+   "path": "research_core/src/jev_bah/evaluation/paired_analysis.py",
+   "source": "V9.8.2/candidate/src/jev_bah/evaluation/paired_analysis.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "c9a46a0af8897adb592374217434f5878fd9bba9b69963a5d57301f171755ec0",
+   "original_sha256": "c9a46a0af8897adb592374217434f5878fd9bba9b69963a5d57301f171755ec0",
+   "path": "research_core/src/jev_bah/evaluation/probability_models.py",
+   "source": "V9.8.2/candidate/src/jev_bah/evaluation/probability_models.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "1fe5b0709be5efddf8d11534a2bfaefeb1593203f539d15cdb773a1acae72131",
+   "original_sha256": "1fe5b0709be5efddf8d11534a2bfaefeb1593203f539d15cdb773a1acae72131",
+   "path": "research_core/src/jev_bah/evaluation/statistical_tests.py",
+   "source": "V9.8.2/candidate/src/jev_bah/evaluation/statistical_tests.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "690b97c8133011e84ce7a0eaffd3721f6e091dcc111220bb4b3717dfd38c03f5",
+   "original_sha256": "690b97c8133011e84ce7a0eaffd3721f6e091dcc111220bb4b3717dfd38c03f5",
+   "path": "research_core/src/jev_bah/h2/__init__.py",
+   "source": "V9.8.2/candidate/src/jev_bah/h2/__init__.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "620e9b831513cb3d923af281e84ce48fb6290540e167e6a0eefc0c262c6eab31",
+   "original_sha256": "620e9b831513cb3d923af281e84ce48fb6290540e167e6a0eefc0c262c6eab31",
+   "path": "research_core/src/jev_bah/h2/acceptance_policy.py",
+   "source": "V9.8.2/candidate/src/jev_bah/h2/acceptance_policy.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "3e0dd853d3e82ddc44c58480d0a61fc741e55d8dcab32c46ec8144b7f25841f2",
+   "original_sha256": "3e0dd853d3e82ddc44c58480d0a61fc741e55d8dcab32c46ec8144b7f25841f2",
+   "path": "research_core/src/jev_bah/h2/calibration.py",
+   "source": "V9.8.2/candidate/src/jev_bah/h2/calibration.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "878f05c5ed9b2246267b55515a26792c1b3297156ac521868281d2f5e4910f9f",
+   "original_sha256": "878f05c5ed9b2246267b55515a26792c1b3297156ac521868281d2f5e4910f9f",
+   "path": "research_core/src/jev_bah/h2/capability_evidence.py",
+   "source": "V9.8.2/candidate/src/jev_bah/h2/capability_evidence.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "62ffd90724b79fa040828ace6fee015bbbf1da8596468a19d453ad3643a80a97",
+   "original_sha256": "62ffd90724b79fa040828ace6fee015bbbf1da8596468a19d453ad3643a80a97",
+   "path": "research_core/src/jev_bah/h2/decision_trace.py",
+   "source": "V9.8.2/candidate/src/jev_bah/h2/decision_trace.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "ac4dbd8041f6b21f9d64627d30b541fb819ba2c0e213a7eae8f8ded2280b13ba",
+   "original_sha256": "ac4dbd8041f6b21f9d64627d30b541fb819ba2c0e213a7eae8f8ded2280b13ba",
+   "path": "research_core/src/jev_bah/h2/lexical_baseline.py",
+   "source": "V9.8.2/candidate/src/jev_bah/h2/lexical_baseline.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "192ed6f9cd22e03822784991b630246b6235722e3a09db8641d28e9fff02b1dc",
+   "original_sha256": "192ed6f9cd22e03822784991b630246b6235722e3a09db8641d28e9fff02b1dc",
+   "path": "research_core/src/jev_bah/h2/metrics.py",
+   "source": "V9.8.2/candidate/src/jev_bah/h2/metrics.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "934c3346a7221993d4d4a68d3a918b13a1e2c84ee5e4997029c63ab4f094b534",
+   "original_sha256": "934c3346a7221993d4d4a68d3a918b13a1e2c84ee5e4997029c63ab4f094b534",
+   "path": "research_core/src/jev_bah/h2/requirement_extractor.py",
+   "source": "V9.8.2/candidate/src/jev_bah/h2/requirement_extractor.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "8657f148b1ab4bcddb2d93957ea1f1aad4f0128f56a3eba6ce2de1f60bbc037c",
+   "original_sha256": "8657f148b1ab4bcddb2d93957ea1f1aad4f0128f56a3eba6ce2de1f60bbc037c",
+   "path": "research_core/src/jev_bah/h2/selective_voc.py",
+   "source": "V9.8.2/candidate/src/jev_bah/h2/selective_voc.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "df792e2293886b17769290ce3f1717020d5a44c27b1ca8505c2ab498a7bcd3da",
+   "original_sha256": "df792e2293886b17769290ce3f1717020d5a44c27b1ca8505c2ab498a7bcd3da",
+   "path": "research_core/src/jev_bah/h2/verification_policy.py",
+   "source": "V9.8.2/candidate/src/jev_bah/h2/verification_policy.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "21e1a8915f821f83f059782113a3ba01ff308d823ee134311a1b2aef6a338700",
+   "original_sha256": "21e1a8915f821f83f059782113a3ba01ff308d823ee134311a1b2aef6a338700",
+   "path": "research_core/src/jev_bah/provider/__init__.py",
+   "source": "V9.8.2/candidate/src/jev_bah/provider/__init__.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "2e74f6b96b9217201a98a7eeb51e5402886fe46e237c2a33060fdcdda927dd6b",
+   "original_sha256": "2e74f6b96b9217201a98a7eeb51e5402886fe46e237c2a33060fdcdda927dd6b",
+   "path": "research_core/src/jev_bah/provider/gateway.py",
+   "source": "V9.8.2/candidate/src/jev_bah/provider/gateway.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "7ad0cd613e3d946a71fc8d521920f83f2518033c009830eb800c474f011d7e04",
+   "original_sha256": "7ad0cd613e3d946a71fc8d521920f83f2518033c009830eb800c474f011d7e04",
+   "path": "research_core/src/jev_bah/provider/mock_provider.py",
+   "source": "V9.8.2/candidate/src/jev_bah/provider/mock_provider.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "53215359b1508b6b1bbe8f63d43338a71ba976d41b89aa78ed58a70e4ade50a4",
+   "original_sha256": "53215359b1508b6b1bbe8f63d43338a71ba976d41b89aa78ed58a70e4ade50a4",
+   "path": "research_core/src/jev_bah/provider/typesafe_direct.py",
+   "source": "V9.8.2/candidate/src/jev_bah/provider/typesafe_direct.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "f032d47e8baed8580bf21a6eeb5790ea6cc4fea0f24e464100ee6fa92d683e12",
+   "original_sha256": "f032d47e8baed8580bf21a6eeb5790ea6cc4fea0f24e464100ee6fa92d683e12",
+   "path": "research_core/src/jev_bah/retrieval/__init__.py",
+   "source": "V9.8.2/candidate/src/jev_bah/retrieval/__init__.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "bfe32986eba033919e4b4fa515d3c2ac1a83986d8af766d41b0830f0adbf8e94",
+   "original_sha256": "bfe32986eba033919e4b4fa515d3c2ac1a83986d8af766d41b0830f0adbf8e94",
+   "path": "research_core/src/jev_bah/retrieval/bm25.py",
+   "source": "V9.8.2/candidate/src/jev_bah/retrieval/bm25.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "bdeae39c179fec4c2d1743a8a44059fb324c42cc98f92c50e7d2862cdb214c6c",
+   "original_sha256": "bdeae39c179fec4c2d1743a8a44059fb324c42cc98f92c50e7d2862cdb214c6c",
+   "path": "research_core/src/jev_bah/retrieval/candidate_store.py",
+   "source": "V9.8.2/candidate/src/jev_bah/retrieval/candidate_store.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "b1b5a1eb7d6e69e8adf3ab105e3f7f438f2a3de27164a5d19d778d01568f2365",
+   "original_sha256": "b1b5a1eb7d6e69e8adf3ab105e3f7f438f2a3de27164a5d19d778d01568f2365",
+   "path": "research_core/src/jev_bah/retrieval/dense.py",
+   "source": "V9.8.2/candidate/src/jev_bah/retrieval/dense.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "e875f6cee76d988d344bb689a9dbdf401e984080b8b1eb71de98b0f8cbbc2450",
+   "original_sha256": "e875f6cee76d988d344bb689a9dbdf401e984080b8b1eb71de98b0f8cbbc2450",
+   "path": "research_core/src/jev_bah/retrieval/hybrid.py",
+   "source": "V9.8.2/candidate/src/jev_bah/retrieval/hybrid.py",
+   "status": "VERBATIM"
+  },
+  {
+   "changes": [
+    {
+     "after_sha256": "7c41f5a4c9b84d970a0203e018140b7a6b79f97ca4428efdfac5460c7f827d85",
+     "before_sha256": "0dda6d77a1b0b40a9295eb34662027952d8928c78ec1a8abe7d1de12bc98d158",
+     "category": "PORTABILITY",
+     "reason": "run_preflight (research-server deployment preflight) is not part of the public edition"
+    }
+   ],
+   "current_sha256": "7c41f5a4c9b84d970a0203e018140b7a6b79f97ca4428efdfac5460c7f827d85",
+   "original_sha256": "0dda6d77a1b0b40a9295eb34662027952d8928c78ec1a8abe7d1de12bc98d158",
+   "path": "research_core/src/jev_bah/runtime/__init__.py",
+   "source": "V9.8.2/candidate/src/jev_bah/runtime/__init__.py",
+   "status": "PATCHED"
+  },
+  {
+   "current_sha256": "bf1b5bfd50cc8d5f3288408da6d1a0f75e62bfc0f963aa728dca8a545719e329",
+   "original_sha256": "bf1b5bfd50cc8d5f3288408da6d1a0f75e62bfc0f963aa728dca8a545719e329",
+   "path": "research_core/src/jev_bah/runtime/experiment.py",
+   "source": "V9.8.2/candidate/src/jev_bah/runtime/experiment.py",
+   "status": "VERBATIM"
+  },
+  {
+   "changes": [
+    {
+     "after_sha256": "896e4c5ec7f85b8e0e2d583ea17bac9c9ee8e9c7f845c677e2e21472f5285865",
+     "before_sha256": "964f9de35ecae27d133cf732d8055c039af0622c4eec2cd5e7728677a56091f4",
+     "category": "PORTABILITY+SECURITY",
+     "reason": "research-server absolute path replaced by the same local per-user default"
+    }
+   ],
+   "current_sha256": "896e4c5ec7f85b8e0e2d583ea17bac9c9ee8e9c7f845c677e2e21472f5285865",
+   "original_sha256": "964f9de35ecae27d133cf732d8055c039af0622c4eec2cd5e7728677a56091f4",
+   "path": "research_core/src/jev_bah/runtime/ledger_adapter.py",
+   "source": "V9.8.2/candidate/src/jev_bah/runtime/ledger_adapter.py",
+   "status": "PATCHED"
+  },
+  {
+   "changes": [
+    {
+     "after_sha256": "df813fa8b3a680b6d04c58d5da5ee06ec9dffb48a01ecccff9cfb5a788ab72a7",
+     "before_sha256": "bf9aeec7ca89d8cc85755fb7ef05a36f8c277243a16006bc5c5e9d214c7c7ab3",
+     "category": "PORTABILITY+SECURITY",
+     "reason": "kept verify_model_manifest and verify_preregistration verbatim (AST source segments); removed research-server root, owner-approval, staging, deployment and amendment-evidence checks"
+    }
+   ],
+   "current_sha256": "df813fa8b3a680b6d04c58d5da5ee06ec9dffb48a01ecccff9cfb5a788ab72a7",
+   "original_sha256": "bf9aeec7ca89d8cc85755fb7ef05a36f8c277243a16006bc5c5e9d214c7c7ab3",
+   "path": "research_core/src/jev_bah/runtime/preflight.py",
+   "source": "V9.8.2/candidate/src/jev_bah/runtime/preflight.py",
+   "status": "PATCHED"
+  },
+  {
+   "current_sha256": "ee08046f82cccf535c44a062ab3144a64f96678ce9f3550f535fd0049c82f928",
+   "original_sha256": "ee08046f82cccf535c44a062ab3144a64f96678ce9f3550f535fd0049c82f928",
+   "path": "research_core/src/jev_bah/runtime/resume.py",
+   "source": "V9.8.2/candidate/src/jev_bah/runtime/resume.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "79a584215ef172c4d23a40d6ad1fe8acfa22dcb2ac902e0487ea977b99e58873",
+   "original_sha256": "79a584215ef172c4d23a40d6ad1fe8acfa22dcb2ac902e0487ea977b99e58873",
+   "path": "research_core/src/jev_bah/runtime/runner.py",
+   "source": "V9.8.2/candidate/src/jev_bah/runtime/runner.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "617124eeb22cbaf5d67da27ca9c32027322fac8b0cb6727a9d88248da7a855c1",
+   "original_sha256": "617124eeb22cbaf5d67da27ca9c32027322fac8b0cb6727a9d88248da7a855c1",
+   "path": "research_core/src/jev_bah/selection/__init__.py",
+   "source": "V9.8.2/candidate/src/jev_bah/selection/__init__.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "f399d9dc718723475eeea3fc10ff210c5f40f485d8487f20ea9830714f4268e1",
+   "original_sha256": "f399d9dc718723475eeea3fc10ff210c5f40f485d8487f20ea9830714f4268e1",
+   "path": "research_core/src/jev_bah/selection/body_evidence.py",
+   "source": "V9.8.2/candidate/src/jev_bah/selection/body_evidence.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "cfd59b977e6c315af1d0fe584f8583e99a288420d13716e105e44207e53ffc28",
+   "original_sha256": "cfd59b977e6c315af1d0fe584f8583e99a288420d13716e105e44207e53ffc28",
+   "path": "research_core/src/jev_bah/selection/capability_verifier.py",
+   "source": "V9.8.2/candidate/src/jev_bah/selection/capability_verifier.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "77b5f7b11579d97483d121c5edae30cc9097ddc040a5faea3128d16b3e1126a8",
+   "original_sha256": "77b5f7b11579d97483d121c5edae30cc9097ddc040a5faea3128d16b3e1126a8",
+   "path": "research_core/src/jev_bah/selection/choice_verification.py",
+   "source": "V9.8.2/candidate/src/jev_bah/selection/choice_verification.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "49b1d70f04e634cde8f58d8061cca0150522e5fe9f54c193451d503266d15db0",
+   "original_sha256": "49b1d70f04e634cde8f58d8061cca0150522e5fe9f54c193451d503266d15db0",
+   "path": "research_core/src/jev_bah/selection/jev_choice.py",
+   "source": "V9.8.2/candidate/src/jev_bah/selection/jev_choice.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "24bff4da866055b8f574d6d9ad83ee74fefde690051ed93c9193b4d3e49fb101",
+   "original_sha256": "24bff4da866055b8f574d6d9ad83ee74fefde690051ed93c9193b4d3e49fb101",
+   "path": "research_core/src/jev_bah/selection/listwise.py",
+   "source": "V9.8.2/candidate/src/jev_bah/selection/listwise.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "d4a28618368ece0c5f1dca1821e37024f64777682995299b188616ec0c7e1f1c",
+   "original_sha256": "d4a28618368ece0c5f1dca1821e37024f64777682995299b188616ec0c7e1f1c",
+   "path": "research_core/src/jev_bah/selection/rag_selector.py",
+   "source": "V9.8.2/candidate/src/jev_bah/selection/rag_selector.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "eb5fde95467911ae61d7484e93560dcbcd2277a304f84e82e460f1a4f182e9ee",
+   "original_sha256": "eb5fde95467911ae61d7484e93560dcbcd2277a304f84e82e460f1a4f182e9ee",
+   "path": "research_core/src/jev_bah/selection/skill_set_selector.py",
+   "source": "V9.8.2/candidate/src/jev_bah/selection/skill_set_selector.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "3f7b42c3357dfb3a2855440853341033e423ae76f87be3a109670d98fa9446b6",
+   "original_sha256": "3f7b42c3357dfb3a2855440853341033e423ae76f87be3a109670d98fa9446b6",
+   "path": "research_core/src/jev_bah/voc/__init__.py",
+   "source": "V9.8.2/candidate/src/jev_bah/voc/__init__.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "cb84e37b150b0172fdb2337dcaf860d40d0244fe9c53a38be2db0b40d4c986e4",
+   "original_sha256": "cb84e37b150b0172fdb2337dcaf860d40d0244fe9c53a38be2db0b40d4c986e4",
+   "path": "research_core/src/jev_bah/voc/calibrator.py",
+   "source": "V9.8.2/candidate/src/jev_bah/voc/calibrator.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "202bc62cf0f1be92a09c89dd4a37cd9a666b09ac480c4dc89ebd2dc03cdc9d7f",
+   "original_sha256": "202bc62cf0f1be92a09c89dd4a37cd9a666b09ac480c4dc89ebd2dc03cdc9d7f",
+   "path": "research_core/src/jev_bah/voc/controller.py",
+   "source": "V9.8.2/candidate/src/jev_bah/voc/controller.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "d5a558cf4e76619a160b15cfd75f7ae72974c65098eb00a72c295f1bfbffb405",
+   "original_sha256": "d5a558cf4e76619a160b15cfd75f7ae72974c65098eb00a72c295f1bfbffb405",
+   "path": "research_core/src/jev_bah/voc/cost_model.py",
+   "source": "V9.8.2/candidate/src/jev_bah/voc/cost_model.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "e15d29e5008d0e15fc481e96f823885bc3d19308604452ffef58127751b1908e",
+   "original_sha256": "e15d29e5008d0e15fc481e96f823885bc3d19308604452ffef58127751b1908e",
+   "path": "research_core/src/jev_bah/voc/features.py",
+   "source": "V9.8.2/candidate/src/jev_bah/voc/features.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "5a7311de3742cee4380d7dae86a04e91b07c49d499dfcbdf28af0713c78f28c5",
+   "original_sha256": "5a7311de3742cee4380d7dae86a04e91b07c49d499dfcbdf28af0713c78f28c5",
+   "path": "research_core/src/jev_bah/voc/offline_evaluator.py",
+   "source": "V9.8.2/candidate/src/jev_bah/voc/offline_evaluator.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "f5bac044c58ede3d35bc3679b4b8279c299fb34493b3476d71a71044c63060bb",
+   "original_sha256": "f5bac044c58ede3d35bc3679b4b8279c299fb34493b3476d71a71044c63060bb",
+   "path": "research_core/src/jev_bah/voc/oracle_bound.py",
+   "source": "V9.8.2/candidate/src/jev_bah/voc/oracle_bound.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "640f188674491103609b015d226097e215632b8ccf5fd285f6e24be8aea95af7",
+   "original_sha256": "640f188674491103609b015d226097e215632b8ccf5fd285f6e24be8aea95af7",
+   "path": "research_core/src/jev_bah/voc/outcome_model.py",
+   "source": "V9.8.2/candidate/src/jev_bah/voc/outcome_model.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "0a35b4d7733169798f32cc331622cc59d01250741282a17a4599a93ed41f9d1d",
+   "original_sha256": "0a35b4d7733169798f32cc331622cc59d01250741282a17a4599a93ed41f9d1d",
+   "path": "research_core/src/jev_bah/voc/statistics.py",
+   "source": "V9.8.2/candidate/src/jev_bah/voc/statistics.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "c7bfca8da5b6433191b468a6a3ebd53debcfc6481187c5c938090208263f7ae6",
+   "original_sha256": "c7bfca8da5b6433191b468a6a3ebd53debcfc6481187c5c938090208263f7ae6",
+   "path": "research_core/src/jev_bah/voc/visualization.py",
+   "source": "V9.8.2/candidate/src/jev_bah/voc/visualization.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "3f33b8c11ffaf1780aef87d0c115c8a9bd9026cf3b3f1c99c46db210057b5440",
+   "original_sha256": "3f33b8c11ffaf1780aef87d0c115c8a9bd9026cf3b3f1c99c46db210057b5440",
+   "path": "research_core/configs/hybrid_frozen.yaml",
+   "source": "V9.8.2/candidate/configs/hybrid_frozen.yaml",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "7b1cc4359a486b5223cdc42e24f29f9eb0872312aa14c5650272fab53f340bf1",
+   "original_sha256": "7b1cc4359a486b5223cdc42e24f29f9eb0872312aa14c5650272fab53f340bf1",
+   "path": "research_core/configs/jev_choice.yaml",
+   "source": "V9.8.2/candidate/configs/jev_choice.yaml",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "bd561739379afb6d4dc1f9000d9f4f80095918cc564a0d4678464c49d405bd1a",
+   "original_sha256": "bd561739379afb6d4dc1f9000d9f4f80095918cc564a0d4678464c49d405bd1a",
+   "path": "research_core/configs/body_verification.yaml",
+   "source": "V9.8.2/candidate/configs/body_verification.yaml",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "c06bf8d1dd171cf9a007e08abf3377f7ca35a926ff39c91e934f3f1929b5cbb2",
+   "original_sha256": "c06bf8d1dd171cf9a007e08abf3377f7ca35a926ff39c91e934f3f1929b5cbb2",
+   "path": "research_core/configs/selective_shadow.yaml",
+   "source": "V9.8.2/candidate/configs/selective_shadow.yaml",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "6828ab153f1453e3764ff83372667978b461bff05077be39d3f0e135541580a1",
+   "original_sha256": "6828ab153f1453e3764ff83372667978b461bff05077be39d3f0e135541580a1",
+   "path": "research_core/configs/experiments.yaml",
+   "source": "V9.8.2/candidate/configs/experiments.yaml",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "25f738914af834b09598edea73e14dd739946f79d70c823233a78ee608ce4299",
+   "original_sha256": "25f738914af834b09598edea73e14dd739946f79d70c823233a78ee608ce4299",
+   "path": "research_core/configs/h2_remediation_v1.yaml",
+   "source": "V9.8.2/candidate/configs/h2_remediation_v1.yaml",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "5ac9995aba9ba127d68d28800ffd5ea50dc01c0d17f9c868b92b658b70e9844f",
+   "original_sha256": "5ac9995aba9ba127d68d28800ffd5ea50dc01c0d17f9c868b92b658b70e9844f",
+   "path": "research_core/configs/r4_typesafe_price_snapshot.json",
+   "source": "V9.8.2/candidate/configs/r4_typesafe_price_snapshot.json",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "65fb33f05fb3f761bdc3560c2f96cc8346ad056f8183bee2836115e5bcb5b742",
+   "original_sha256": "65fb33f05fb3f761bdc3560c2f96cc8346ad056f8183bee2836115e5bcb5b742",
+   "path": "research_core/protocol/CALIBRATION_600_task_ids.txt",
+   "source": "V9.8.2/candidate/protocol/CALIBRATION_600_task_ids.txt",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "cca46045a643f9c3cd6cc1949213be47d47b38d34782d31f80c6933d2e5a6bc1",
+   "original_sha256": "cca46045a643f9c3cd6cc1949213be47d47b38d34782d31f80c6933d2e5a6bc1",
+   "path": "research_core/protocol/FINAL_1000_task_ids.txt",
+   "source": "V9.8.2/candidate/protocol/FINAL_1000_task_ids.txt",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "026ad8cd9f26a15cc0a1a9292b840a9f17e3e03301fe385260383b5dd816e93e",
+   "original_sha256": "026ad8cd9f26a15cc0a1a9292b840a9f17e3e03301fe385260383b5dd816e93e",
+   "path": "research_core/protocol/FRESH_1000_task_ids.txt",
+   "source": "V9.8.2/candidate/protocol/FRESH_1000_task_ids.txt",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "77dcb0116415caa71721e7e1c4a11c9a57482a317b2b8ac30db036cf6ba9eb53",
+   "original_sha256": "77dcb0116415caa71721e7e1c4a11c9a57482a317b2b8ac30db036cf6ba9eb53",
+   "path": "research_core/protocol/PILOT_100_task_ids.txt",
+   "source": "V9.8.2/candidate/protocol/PILOT_100_task_ids.txt",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "eb721dceb2d36a74305a372fda4316140b132fe0bc09cb6f6c8bec08ec5f446a",
+   "original_sha256": "eb721dceb2d36a74305a372fda4316140b132fe0bc09cb6f6c8bec08ec5f446a",
+   "path": "research_core/protocol/TASK_EXPOSURE_REGISTRY.jsonl.gz",
+   "source": "V9.8.2/candidate/protocol/TASK_EXPOSURE_REGISTRY.jsonl.gz",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "5123ca3aa44e7d7759b7ca8fb43c0d3587d46b095c6ab395c27d4561e59450b9",
+   "original_sha256": "5123ca3aa44e7d7759b7ca8fb43c0d3587d46b095c6ab395c27d4561e59450b9",
+   "path": "research_core/protocol/TASK_EXPOSURE_SUMMARY.json",
+   "source": "V9.8.2/candidate/protocol/TASK_EXPOSURE_SUMMARY.json",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "ad9c2e4822bc2222b41a02010949929f7725d56fc5decbdaa12540baeef1b5cd",
+   "original_sha256": "ad9c2e4822bc2222b41a02010949929f7725d56fc5decbdaa12540baeef1b5cd",
+   "path": "research_core/protocol/V9_PROSPECTIVE_PREREGISTRATION.json",
+   "source": "V9.8.2/candidate/protocol/V9_PROSPECTIVE_PREREGISTRATION.json",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "3cdcbf1a7385b0e67568af678f3f7bcaae781f034e9ed76ef9172956bc3a8cf6",
+   "original_sha256": "3cdcbf1a7385b0e67568af678f3f7bcaae781f034e9ed76ef9172956bc3a8cf6",
+   "path": "research_core/protocol/V9_PROSPECTIVE_PREREGISTRATION.json.sha256",
+   "source": "V9.8.2/candidate/protocol/V9_PROSPECTIVE_PREREGISTRATION.json.sha256",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "f807cd68ecc6e2d0e14351fdec23c65543c5c81c2ce0577180e3f696dae89f39",
+   "original_sha256": "f807cd68ecc6e2d0e14351fdec23c65543c5c81c2ce0577180e3f696dae89f39",
+   "path": "research_core/protocol/FRESH_1000_PREREGISTRATION.json",
+   "source": "V9.8.2/candidate/protocol/FRESH_1000_PREREGISTRATION.json",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "91bc39dc195f6843afb8f4833b7347c47e8aeb4985034a18dc5d7808ee131608",
+   "original_sha256": "91bc39dc195f6843afb8f4833b7347c47e8aeb4985034a18dc5d7808ee131608",
+   "path": "research_core/protocol/FRESH_1000_PREREGISTRATION.json.sha256",
+   "source": "V9.8.2/candidate/protocol/FRESH_1000_PREREGISTRATION.json.sha256",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "b42623e251818bb5dba587ae608a32808ca14e3f82d35f0006862f45ff427498",
+   "original_sha256": "b42623e251818bb5dba587ae608a32808ca14e3f82d35f0006862f45ff427498",
+   "path": "research_core/protocol/CALIBRATED_SVOC/CALIBRATION_600.json",
+   "source": "V9.8.2/candidate/protocol/CALIBRATED_SVOC/CALIBRATION_600.json",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "38adb587cfbb567d97c69c941a30528bb160411f0aa323479a6b19fa3a1f584e",
+   "original_sha256": "38adb587cfbb567d97c69c941a30528bb160411f0aa323479a6b19fa3a1f584e",
+   "path": "research_core/protocol/CALIBRATED_SVOC/FINAL_1000.json",
+   "source": "V9.8.2/candidate/protocol/CALIBRATED_SVOC/FINAL_1000.json",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "77a5c94e03062533d07fdde88f167be6db30f6fe97e4c8737751cbe7c951d483",
+   "original_sha256": "77a5c94e03062533d07fdde88f167be6db30f6fe97e4c8737751cbe7c951d483",
+   "path": "research_core/protocol/CALIBRATED_SVOC/FRESH_1000.json",
+   "source": "V9.8.2/candidate/protocol/CALIBRATED_SVOC/FRESH_1000.json",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "e1fca2ef632511f135feb6f2004e69c14982622f9941a72d73f7c9d06d9e6001",
+   "original_sha256": "e1fca2ef632511f135feb6f2004e69c14982622f9941a72d73f7c9d06d9e6001",
+   "path": "research_core/protocol/CALIBRATED_SVOC/FRESH_1000_RECALIBRATED_VOC.json",
+   "source": "V9.8.2/candidate/protocol/CALIBRATED_SVOC/FRESH_1000_RECALIBRATED_VOC.json",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "6220e4684ce0e935989b0c399888facc56aa07fb083c0020df9f0191e1180475",
+   "original_sha256": "6220e4684ce0e935989b0c399888facc56aa07fb083c0020df9f0191e1180475",
+   "path": "research_core/protocol/CALIBRATED_SVOC/text-isolation.json",
+   "source": "V9.8.2/candidate/protocol/CALIBRATED_SVOC/text-isolation.json",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "68d1943e59c1c0271e80dc36dd8eb4d30ef12fc5d34cd884f504846d8e4dea0c",
+   "original_sha256": "68d1943e59c1c0271e80dc36dd8eb4d30ef12fc5d34cd884f504846d8e4dea0c",
+   "path": "research_core/tests/test_body_verification.py",
+   "source": "V9.8.2/candidate/tests/test_body_verification.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "280551c549b0bb60f938670cbd853baf5bc4e2dc0c76a3a36659e9eafafd0437",
+   "original_sha256": "280551c549b0bb60f938670cbd853baf5bc4e2dc0c76a3a36659e9eafafd0437",
+   "path": "research_core/tests/test_budget.py",
+   "source": "V9.8.2/candidate/tests/test_budget.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "b63242404c040bf5449810ad218d783fe9b636fdabac10729827fd57bd1ae8e9",
+   "original_sha256": "b63242404c040bf5449810ad218d783fe9b636fdabac10729827fd57bd1ae8e9",
+   "path": "research_core/tests/test_budget_remediation.py",
+   "source": "V9.8.2/candidate/tests/test_budget_remediation.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "5cf1e5b2fa0a1a5285d60b00401105a5fa7e115b7371ed3f0482b8db4a6fc61f",
+   "original_sha256": "5cf1e5b2fa0a1a5285d60b00401105a5fa7e115b7371ed3f0482b8db4a6fc61f",
+   "path": "research_core/tests/test_cache_identity_and_concurrency.py",
+   "source": "V9.8.2/candidate/tests/test_cache_identity_and_concurrency.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "615c742c4f5734cb9364b3bbbddad6fbfdf8204f3d042b16577fe9b2a8980a3e",
+   "original_sha256": "615c742c4f5734cb9364b3bbbddad6fbfdf8204f3d042b16577fe9b2a8980a3e",
+   "path": "research_core/tests/test_candidate_store.py",
+   "source": "V9.8.2/candidate/tests/test_candidate_store.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "0f4d0bf95670b2fcbcd74e15cd0facaf61c6190c9642f469118b3c49b96d8525",
+   "note": "renamed (neutral file name)",
+   "original_sha256": "0f4d0bf95670b2fcbcd74e15cd0facaf61c6190c9642f469118b3c49b96d8525",
+   "path": "research_core/tests/test_final_remediation.py",
+   "source": "V9.8.2/candidate/tests/test_claude_final_remediation.py",
+   "status": "RENAMED"
+  },
+  {
+   "changes": [
+    {
+     "after_sha256": "343e0dc2e82afde5e5f9be0b53e1c1b17fd4d1251d7c4d18b5a94b48067408a9",
+     "before_sha256": "7e9505686358cccece4df30be6e0abe70e092d858fe83c7d39c7ceb60a31e88e",
+     "category": "BUG_FIX (introduced by the public rename)",
+     "reason": "subprocess imports the renamed module; seed-digest scratch file renamed"
+    }
+   ],
+   "current_sha256": "343e0dc2e82afde5e5f9be0b53e1c1b17fd4d1251d7c4d18b5a94b48067408a9",
+   "note": "renamed (neutral file name)",
+   "original_sha256": "7e9505686358cccece4df30be6e0abe70e092d858fe83c7d39c7ceb60a31e88e",
+   "path": "research_core/tests/test_audit_regressions.py",
+   "source": "V9.8.2/candidate/tests/test_claude_independent_audit_regressions.py",
+   "status": "PATCHED"
+  },
+  {
+   "current_sha256": "b0c64d1ae23a81bddb64957033a7346747783c7ab58f720687e3e1e6a776c296",
+   "note": "renamed (neutral file name)",
+   "original_sha256": "b0c64d1ae23a81bddb64957033a7346747783c7ab58f720687e3e1e6a776c296",
+   "path": "research_core/tests/test_cross_audit.py",
+   "source": "V9.8.2/candidate/tests/test_codex_cross_audit.py",
+   "status": "RENAMED"
+  },
+  {
+   "current_sha256": "332cd9170f035c1b139177bbf24e74c08f2bb3088386c07dce38c4436db41492",
+   "original_sha256": "332cd9170f035c1b139177bbf24e74c08f2bb3088386c07dce38c4436db41492",
+   "path": "research_core/tests/test_gate.py",
+   "source": "V9.8.2/candidate/tests/test_gate.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "c639b8a1db140aa452314c758711edd546a58f506a50d8b1a208abe810b443d6",
+   "original_sha256": "c639b8a1db140aa452314c758711edd546a58f506a50d8b1a208abe810b443d6",
+   "path": "research_core/tests/test_jev_choice.py",
+   "source": "V9.8.2/candidate/tests/test_jev_choice.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "fb5c73f8baaff26456e2b5b5d8e5c0e835acad8807763481a127a6035acdf0b4",
+   "original_sha256": "fb5c73f8baaff26456e2b5b5d8e5c0e835acad8807763481a127a6035acdf0b4",
+   "path": "research_core/tests/test_lim01_negation_semantics.py",
+   "source": "V9.8.2/candidate/tests/test_lim01_negation_semantics.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "4256b97ce39d48aa4aae0e36af33274d91a317f497a3a3fed7eac3a330affda9",
+   "original_sha256": "4256b97ce39d48aa4aae0e36af33274d91a317f497a3a3fed7eac3a330affda9",
+   "path": "research_core/tests/test_lim01_prompt_injection.py",
+   "source": "V9.8.2/candidate/tests/test_lim01_prompt_injection.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "165c889339392c2bba0d9aba36ecb1c1a460f45226b588bd71249693e23bc4b8",
+   "original_sha256": "165c889339392c2bba0d9aba36ecb1c1a460f45226b588bd71249693e23bc4b8",
+   "path": "research_core/tests/lim01_attack_corpus.py",
+   "source": "V9.8.2/candidate/tests/lim01_attack_corpus.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "5aab69e312d56fd045a625eee44ed7fac72cd16729efa4d7c8a37f92a2ec2fea",
+   "original_sha256": "5aab69e312d56fd045a625eee44ed7fac72cd16729efa4d7c8a37f92a2ec2fea",
+   "path": "research_core/tests/test_multiskill.py",
+   "source": "V9.8.2/candidate/tests/test_multiskill.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "22cc9c0346167bf6d099ca7d6ceb571b863473b2aa09c0c2d01e19aba2b97e4c",
+   "original_sha256": "22cc9c0346167bf6d099ca7d6ceb571b863473b2aa09c0c2d01e19aba2b97e4c",
+   "path": "research_core/tests/test_no_navigation.py",
+   "source": "V9.8.2/candidate/tests/test_no_navigation.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "063650cb572fdc52e04b137296bb6fdb807d881181868ec61f2f57330ece3c59",
+   "original_sha256": "063650cb572fdc52e04b137296bb6fdb807d881181868ec61f2f57330ece3c59",
+   "path": "research_core/tests/test_preflight.py",
+   "source": "V9.8.2/candidate/tests/test_preflight.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "3ef80373dd5bb90010e8bb2403aec3246ef5acec54de805258948c04a6dbad0d",
+   "original_sha256": "3ef80373dd5bb90010e8bb2403aec3246ef5acec54de805258948c04a6dbad0d",
+   "path": "research_core/tests/test_probability_bounds.py",
+   "source": "V9.8.2/candidate/tests/test_probability_bounds.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "0fa9711bb834c90e289f7e99a3df58057b1ea34d2c136440459dd648746b3813",
+   "original_sha256": "0fa9711bb834c90e289f7e99a3df58057b1ea34d2c136440459dd648746b3813",
+   "path": "research_core/tests/test_resume.py",
+   "source": "V9.8.2/candidate/tests/test_resume.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "269a977512c916500106afd78e35961ba76571967afde01cb874f90cca14541f",
+   "original_sha256": "269a977512c916500106afd78e35961ba76571967afde01cb874f90cca14541f",
+   "path": "research_core/tests/test_retrieval.py",
+   "source": "V9.8.2/candidate/tests/test_retrieval.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "848a0b38eaa65424647eb15d148f36bb77a9c40a67b252d85760ca11c9adf4f5",
+   "original_sha256": "848a0b38eaa65424647eb15d148f36bb77a9c40a67b252d85760ca11c9adf4f5",
+   "path": "research_core/tests/test_runtime.py",
+   "source": "V9.8.2/candidate/tests/test_runtime.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "32d7d6d4c594e75e529ec56a3a45751ad5a508f7b6caf8ebd9fcf9d70f5e9fbd",
+   "original_sha256": "32d7d6d4c594e75e529ec56a3a45751ad5a508f7b6caf8ebd9fcf9d70f5e9fbd",
+   "path": "research_core/tests/test_semantic_attribution.py",
+   "source": "V9.8.2/candidate/tests/test_semantic_attribution.py",
+   "status": "VERBATIM"
+  },
+  {
+   "current_sha256": "e547b15aaa91e315eabb16c89ea7e61368ccbf2f9b979c95a427342a20989600",
+   "original_sha256": "e547b15aaa91e315eabb16c89ea7e61368ccbf2f9b979c95a427342a20989600",
+   "path": "research_core/tests/test_statistics.py",
+   "source": "V9.8.2/candidate/tests/test_statistics.py",
+   "status": "VERBATIM"
+  }
+ ],
+ "frozen_release": "V9.8.2",
+ "removed_tests": [
+  {
+   "file": "test_h2_remediation.py",
+   "reason": "loads the research-server live pilot driver script (scripts/run_live_pilot.py), which is not shipped",
+   "sha256": "f2d24ada350622a104643f9618ce9b804bacdde66aee523b50647871c4926d28"
+  },
+  {
+   "file": "test_v3_remediation_regressions.py",
+   "reason": "tests the research-server mutation-testing harness (scripts/run_mutation_tests.py), not shipped",
+   "sha256": "9eb8fee3d92672f368c661c03a6f739a9c35bc01eac632c62299b96be999c1a5"
+  },
+  {
+   "file": "test_pilot_candidate_artifact.py",
+   "reason": "tests the research-server pilot candidate builder (scripts/build_pilot_candidates.py), not shipped",
+   "sha256": "7f88e5f1f78e364e7148d67497d26a10d4e4193c4083a8ddf448b6344bfbbee1"
+  }
+ ],
+ "schema": "jev-bah-public-frozen-code-manifest-1",
+ "skipped_tests": [
+  {
+   "reason": "needs scripts/check_determinism.py (research tooling, not shipped)",
+   "test": "tests/test_audit_regressions.py::test_bug_07_determinism_check_recomputes_counts_in_each_seed"
+  },
+  {
+   "reason": "tests a research-server preflight helper (_imports) removed from the public preflight module",
+   "test": "tests/test_preflight.py::test_import_parser_extracts_imports"
+  },
+  {
+   "reason": "needs the research-server runenv.sh launcher (not shipped)",
+   "test": "tests/test_preflight.py::test_runenv_disables_gpu_and_paid_credentials_by_construction"
+  }
+ ],
+ "source_package_state": "5551ee2fd48ec59088cd5014e938916fa7413a2b4b219d363f36ee35bee0bc06",
+ "added_files": [
+  {
+   "path": "research_core/tests/conftest.py",
+   "sha256": "e1ba53be964439968544787c18f18e006e00ffc5f4bdd661928561efdfa9de57",
+   "category": "PORTABILITY",
+   "reason": "public-edition test hook: marks the 3 tests listed in skipped_tests as skipped with the stated reason; changes no test body or expected value"
+  },
+  {
+   "path": "research_core/protocol/FRESH_1000_PREREGISTRATION_V2.PUBLIC_REDACTED.json",
+   "sha256": "153b75e7bad4bb560e8b4133353c32341880d94a19ff41dbcc1a525e35660b7e",
+   "category": "SECURITY",
+   "reason": "redacted public copy of the excluded FRESH_1000_PREREGISTRATION_V2.json (private owner-approval record removed; seal value of the unredacted file kept)"
+  },
+  {
+   "path": "research_core/configs/dataset_manifest.local.template.json",
+   "sha256": "c4d619801911abbacd3ec9543cebd4cdd7a8ebf5741e98114557e49a6d88be78",
+   "category": "PORTABILITY",
+   "reason": "local template replacing the excluded dataset_manifest.json (which held absolute research-server paths)"
+  }
+ ]
+}

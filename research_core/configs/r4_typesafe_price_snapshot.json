@@ -1,0 +1,44 @@
+{
+  "schema": "jev-bah-provider-price-evidence-20261201",
+  "price_version": "typesafe-jev-1.14.0-input-only-r2",
+  "provider": "TypeSafe AI",
+  "model": "jev-1.14.0",
+  "endpoint": "https://api.typesafe.ai/v1/systemone",
+  "revision": "versioned model id pinned; response model must equal jev-1.14.0",
+  "billing_plan": "Standard public plan; provider says same price applies to all accounts. Account funding mode (prepaid, auto-recharge, invoice) was not locally verified.",
+  "currency": "USD",
+  "input_usd_per_million": "0.042",
+  "output_usd_per_million": "0",
+  "cached_input_price": "No separate cached-input rate stated in current model/pricing docs; reserve every input token at the full standard input rate.",
+  "request_fee_usd": "0",
+  "failed_request_fee_usd": "0",
+  "timeout_billing": "No separate timeout fee documented. If the provider processed a request before a timeout, reserve and treat up to the full input-token allowance as billable/unknown.",
+  "context_limits": {
+    "per_request_tokens": 65536,
+    "per_question_tokens": 32768,
+    "long_context_enabled": false
+  },
+  "max_output_length_tokens": "NOT_PUBLISHED_IN_REVIEWED_DOCS; output tokens are billed at zero under the reviewed public schedule, but this is not an output-usage limit.",
+  "max_billable_input_tokens_per_attempt": 32768,
+  "cost_formula": "input_tokens * 0.042 / 1000000; output token price and request/failed-request fees are zero per cited public schedule",
+  "provider_enforced_hard_spend_cap": "NOT_VERIFIED; this release enforces an application-side authorization and atomic ledger reservation only.",
+  "sources": [
+    {
+      "url": "https://docs.typesafe.ai/models",
+      "title": "TypeSafe Models documentation",
+      "claim": "jev-1.14.0; $0.042/M input; output free; 64k/request and 32k/question context; accessed 2026-12-01"
+    },
+    {
+      "url": "https://help.typesafe.ai/articles/5187202169-how-much-does-jev-cost",
+      "title": "How much does Jev cost?",
+      "claim": "$0.042/M input, output free, one standard plan, no per-request, failed-request or minimum fees; last updated 2026-11-03, accessed 2026-12-01"
+    },
+    {
+      "url": "https://api.typesafe.ai/redoc",
+      "title": "TypeSafe API Reference",
+      "claim": "POST /v1/systemone; responses include model and usage; accessed 2026-12-01"
+    }
+  ],
+  "retrieved_utc": "2026-12-01T09:59:02Z",
+  "account_specific_billing_receipt": "NOT_AVAILABLE_IN_LOCAL_WORKSPACE"
+}

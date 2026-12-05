@@ -1,0 +1,168 @@
+{
+  "amendment": {
+    "option": "C",
+    "sealed_utc": "2026-12-01T11:12:33.787689+00:00",
+    "superseded_preregistration_sha256": "f807cd68ecc6e2d0e14351fdec23c65543c5c81c2ce0577180e3f696dae89f39",
+    "superseded_protocol_sha256": "0957c2b182662c0c603d9cfb2b89f13e64a18a357392680cc160311f40634294"
+  },
+  "arms": [
+    "ALWAYS_RAG",
+    "ALWAYS_JEV",
+    "AGREEMENT_GATE",
+    "MYOPIC_VOC",
+    "RISK_AWARE_VOC"
+  ],
+  "bootstrap_refits": 64,
+  "budget_basis": {
+    "endpoint": "https://api.typesafe.ai/v1/systemone",
+    "failed_request_fee_usd": "0",
+    "input_price_per_million_usd": "0.042",
+    "input_upper_tokens_per_request": 32768,
+    "max_output_length_tokens": "NOT_PUBLISHED; output is free under reviewed public price schedule; usage is recorded but output_upper=0 is a priced-output reserve, not a claimed actual output length",
+    "max_requests": 1000,
+    "model": "jev-1.14.0",
+    "output_price_per_million_usd": "0",
+    "provider_enforced_hard_spend_cap": "NOT_VERIFIED",
+    "request_fee_usd": "0",
+    "reservation_type": "APPLICATION_SIDE_ATOMIC_LEDGER_RESERVATION",
+    "retrieved_utc": "2026-12-01T09:59:02Z",
+    "sources": [
+      "https://docs.typesafe.ai/models",
+      "https://help.typesafe.ai/articles/5187202169-how-much-does-jev-cost"
+    ]
+  },
+  "calibration_model_sha256": "87d5363ac1baaf5cc8494f371a149ec1dbfa4494cec83a640ad5df4ce4d73473",
+  "cutoff": 20,
+  "data_split": "test",
+  "design": "ONLINE_PRIMARY_THEN_COUNTERFACTUAL_COMPLETION",
+  "feature_declaration": "DECLARED_BEFORE_CALIBRATION_600_OUTCOMES; hypotheses inherited from exploratory PILOT_100",
+  "features": [
+    "top1_hybrid_score",
+    "top1_top2_margin",
+    "score_entropy",
+    "bm25_dense_agree_top1",
+    "top1_best_source_rank",
+    "top1_worst_source_rank",
+    "query_terms",
+    "hard_requirements",
+    "h0_hard_supported_share",
+    "h0_hard_contradicted"
+  ],
+  "final_conditions": [
+    "calibration_reconciled",
+    "CALIBRATED_model_frozen",
+    "features_frozen",
+    "independence_audit",
+    "regression_attestation",
+    "new_signature",
+    "resource_scope",
+    "final_round_reconciled",
+    "fresh_preregistration_sealed",
+    "recalibrated_model_frozen"
+  ],
+  "gold_timing": "After all selections and decisions are persisted and sealed",
+  "h2_policy": "Historical H2 retained for replay/regression only; no hidden extra paid calls in paired measurement",
+  "historical_cache_policy": "NO_CROSS_ROUND_REUSE",
+  "inner_folds": 5,
+  "input_hashes": {
+    "queries_test": "4d07a35f40e597f8468c6dab480c95a1f9b40ecbde80274081ba2e7c643d0f6d",
+    "skills_test": "1960453e422e4ba01977197580934ca3c02b2ac302dfa9c0d074707d961b7c81"
+  },
+  "max_requests": 1000,
+  "max_usd": "1.376256000",
+  "measurement": "Stage A executes the Agreement Gate online (Jev only when routed, decisions sealed before dispatch); stage B completes the skipped tasks so every frozen policy is replayed on complete paired observations.",
+  "model": "jev-1.14.0",
+  "models": [
+    "LOGISTIC",
+    "CALIBRATED_LOGISTIC",
+    "RIDGE"
+  ],
+  "online_policy": "AGREEMENT_GATE",
+  "oracle": "POST_SELECTION_ONLY",
+  "outer_folds": 5,
+  "paid_execution_enabled": false,
+  "preregistration": "FRESH_1000_PREREGISTRATION_V2.json",
+  "preregistration_sha256": "bc08a205c701a0b580558c1f82cff6252352980b2d2d6e2fbb0586d4e8e033af",
+  "price_model": "typesafe-jev-1.14.0-input-only-r2; official public docs verified 2026-12-01: USD 0.042/M input, output free; application-side reservation, not a provider hard cap",
+  "primary_model": "CALIBRATED_LOGISTIC",
+  "primary_utility": {
+    "latency_usd_per_s": 1e-05,
+    "value_usd": 0.01
+  },
+  "programme_cap_usd": "40",
+  "provider_retries": 0,
+  "provider_timeout_s": 20,
+  "rag": {
+    "bm25_b": 0.75,
+    "bm25_k1": 1.2,
+    "dense_batch_size": 32,
+    "depth": 100,
+    "rrf_constant": 60
+  },
+  "recalibrated_model_sha256": "5bd2907c6551fcfae69cd3cce93f287e9da6764a23574250192beb136e991789",
+  "risk_quantile": 0.1,
+  "round_id": "FRESH_1000",
+  "schema": "jev-independent-calibration-protocol-1",
+  "seed": 20261124,
+  "sensitivity_scenarios": [
+    {
+      "latency_usd_per_s": 0.0,
+      "value_usd": 0.001
+    },
+    {
+      "latency_usd_per_s": 1e-05,
+      "value_usd": 0.001
+    },
+    {
+      "latency_usd_per_s": 0.0001,
+      "value_usd": 0.001
+    },
+    {
+      "latency_usd_per_s": 0.0,
+      "value_usd": 0.01
+    },
+    {
+      "latency_usd_per_s": 1e-05,
+      "value_usd": 0.01
+    },
+    {
+      "latency_usd_per_s": 0.0001,
+      "value_usd": 0.01
+    },
+    {
+      "latency_usd_per_s": 0.0,
+      "value_usd": 0.1
+    },
+    {
+      "latency_usd_per_s": 1e-05,
+      "value_usd": 0.1
+    },
+    {
+      "latency_usd_per_s": 0.0001,
+      "value_usd": 0.1
+    },
+    {
+      "latency_usd_per_s": 0.0,
+      "value_usd": 1.0
+    },
+    {
+      "latency_usd_per_s": 1e-05,
+      "value_usd": 1.0
+    },
+    {
+      "latency_usd_per_s": 0.0001,
+      "value_usd": 1.0
+    }
+  ],
+  "skill_count": 6006,
+  "statistical_plan": {
+    "bootstrap_pairs": 10000,
+    "family": "H3: Holm over 3 budgets (the only confirmatory family); H1 estimation; H2 mechanical check; H4 estimation; H5 exploratory",
+    "mcnemar": "exact two-sided",
+    "primary": "none for H1 (owner option C): paired difference with two-sided 95% bootstrap interval, exact McNemar, cost-quality",
+    "seed": 20261124,
+    "tuning_on_fresh": "PROHIBITED"
+  },
+  "task_count": 1000,
+  "task_sha256": "026ad8cd9f26a15cc0a1a9292b840a9f17e3e03301fe385260383b5dd816e93e"
+}

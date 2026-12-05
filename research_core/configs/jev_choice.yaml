@@ -1,0 +1,10 @@
+schema: jev-bah-v9-jev-choice-1
+model: jev-1.14.0
+provider: mock
+candidate_cutoff: 20
+input_token_upper_bound: 16000
+output_token_upper_bound: 256
+single_choice_is_not_listwise: true
+gold_fields_forbidden: [gold, gold_ids, gold_paths, labels, qrels, official_answer]
+paid_api_allowed: false
+

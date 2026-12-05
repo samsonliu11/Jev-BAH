@@ -1,0 +1,51 @@
+INSTALLATION
+============
+
+Requirements
+  Python 3.10, 3.11 or 3.12 (3.12 recommended). Python 3.13 is not supported (no numpy 1.26.4 build).
+  About 300 MB of disk for the core environment; about 3 GB more for the --realdata extras.
+  CPU only is sufficient. Dense retrieval runs on the CPU (the frozen MiniLM encoder is pinned to CPU).
+  No administrator rights are needed.
+  Tested: macOS (Intel), Python 3.12. Other platforms: see KNOWN_LIMITATIONS.txt.
+
+Core installation
+  macOS / Linux:  ./install.sh
+  Windows:        install.bat
+  Manual:         python3 -m venv .venv
+                  .venv/bin/python -m pip install -r requirements.txt      (Windows: .venv\Scripts\python.exe)
+
+Optional extras
+  Local SkillRet candidates (BM25 + MiniLM dense + RRF):
+                  ./install.sh --realdata      or   pip install -r requirements/realdata.txt
+  OS credential store (keyring):
+                  ./install.sh --live          or   pip install -r requirements/live.txt
+  Remote execution: the OpenSSH client (ssh, ssh-keyscan, ssh-keygen) on this computer; Python 3.10-3.12 with
+                  venv on the server. Nothing is installed on the server outside the working directory.
+
+Missing packages
+  launch.sh uses .venv, or else a supported Python that has the core packages. It never installs anything.
+  Before a run, offline reproduction or figure export the app checks the packages that step needs on this
+  computer (and, for a remote run, on the server). If one is missing it names it, starts nothing and tells you to
+  run ./install.sh (--realdata for SkillRet) or, for the server, Install Dependencies on Server Configuration.
+
+GUI
+  The GUI uses Tkinter (included in the python.org installers for macOS and Windows).
+  Debian/Ubuntu: install python3-tk. Without a display the text menu starts; force it with --cli or JEVBAH_FORCE_CLI=1.
+
+File locations
+  Results:   ~/Jev-BAH-Public-Runs                      (--output DIR or JEVBAH_OUTPUT)
+  App data:  macOS    ~/Library/Application Support/Jev-BAH-Public
+             Windows  %APPDATA%\Jev-BAH-Public
+             Linux    $XDG_DATA_HOME/jev-bah-public    (default ~/.local/share/jev-bah-public)
+             Override with JEVBAH_HOME. Holds non-secret settings, imported data and models, the local ledger,
+             the index cache, this app's known_hosts file for remote servers, and remote job records.
+
+Uninstall
+  Delete this folder (including .venv), then optionally the app-data folder and ~/Jev-BAH-Public-Runs.
+  Delete a saved key on the API Configuration page first.
+
+Tests
+  .venv/bin/python -m pytest tests
+  cd research_core && PYTHONPATH=src ../.venv/bin/python -m pytest tests
+  Optional: JEVBAH_TEST_SSHD=1 starts an isolated sshd on 127.0.0.1 for the remote tests;
+  JEVBAH_TEST_SKILLRET_DIR and JEVBAH_TEST_MODEL_DIR run a Fake run on your local SkillRet copy.

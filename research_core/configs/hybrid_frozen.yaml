@@ -1,0 +1,19 @@
+schema: jev-bah-v9-hybrid-frozen-1
+bm25:
+  k1: 1.2
+  b: 0.75
+  fields: [name, "description[:500]"]
+  tokenizer: v6-index_builder.terms
+dense:
+  model: local-minilm-v7-copy
+  fields: [name, description]
+  normalize_embeddings: true
+  chunk_pooling: mean_normalized_254_token_chunks
+  local_files_only: true
+hybrid:
+  rrf_constant: 60
+  retrieval_depth: 100
+  candidate_cutoff: 20
+allowed_cutoffs: [10, 20, 30, 50, 100]
+paid_api_allowed: false
+

@@ -1,0 +1,27 @@
+schema: jev-bah-v9-body-verification-1
+max_body_chars: 2400
+max_body_tokens: 800
+token_bound: actual_tokenizer_or_utf8_byte_upper_bound
+evidence_span_chars: 360
+candidate_depth: 20
+request_strategy: one_bounded_candidate_per_verification_choice
+prompt_injection_is_untrusted_data: true
+fail_closed: true
+semantic_jev_status: ENGINEERING_MOCK
+live_structured_status: BLOCKED_BY_PROVIDER_CAPABILITY
+live_choice_verification_status: PROVIDER_CONTRACT_READY_NOT_LIVE_VALIDATED
+choice_verification:
+  protocol: jev-bah-v9-h2c-choice-verification-1
+  labels: [SUPPORTED, UNSUPPORTED, UNKNOWN]
+  max_verifications: 3
+  evidence_budget_bytes: 6000
+  no_support_policy: KEEP_H1_UNLESS_UNSUPPORTED
+  suspicious_evidence_policy: DOWNGRADE_SUPPORTED_TO_UNKNOWN
+  input_token_upper_bound: 12000
+  output_token_upper_bound: 256
+  status: H2_PROVIDER_CONTRACT_READY_NOT_LIVE_VALIDATED
+body_choice_control:
+  evidence_budget_bytes: 400
+  candidate_depth: 20
+  input_token_upper_bound: 24576
+  output_token_upper_bound: 256

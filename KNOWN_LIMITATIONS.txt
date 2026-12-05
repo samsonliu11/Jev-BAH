@@ -1,0 +1,80 @@
+KNOWN LIMITATIONS
+=================
+
+Release
+  1. Version 1.0.0rc5 is a release candidate. The accompanying manuscript is unpublished; venue, year and
+     identifier will be added to CITATION.cff when it is published.
+
+Platforms
+  2. Tested on macOS 14 (Intel x86_64) with Python 3.12.9 (pinned environment) and Python 3.12.7.
+     Not tested: Python 3.10 and 3.11, Apple Silicon, Windows, CUDA and Apple MPS; on Linux only the remote
+     server side ran (item 19), not the GUI or a local run.
+     install.bat and launch.bat were checked statically but not executed; install.sh was not run end to end.
+  3. On Linux the GUI may need the python3-tk package. Accessibility has not been evaluated.
+  4. On macOS the monitor shows the peak resident memory of the process, labelled "(peak)".
+
+Live Experiment
+  5. No paid API request was made while preparing this release. The live path is the frozen provider code and was
+     exercised only with the SDK mock transport and a pure-Python fake. The TLS checks were tested against local
+     test servers with generated certificates; the free connection check was not run against api.typesafe.ai.
+  6. Availability, behaviour and price of jev-1.14.0 can change; check the current price before a paid run.
+     Another model is never substituted; if jev-1.14.0 is unavailable the run stops at the first request.
+  7. The Internal Budget Limit is not a provider billing cap. Keep provider-side limits as well.
+  8. The FRESH_1000 task set is sealed and already exposed; a new live run is a replication, not the preregistered
+     confirmatory experiment.
+
+Data and reproduction
+  9. Offline reproduction recomputes analyses from derived records. Jev's selected skill identifiers and provider
+     request identifiers are not redistributed, so the Jev answers themselves cannot be re-checked offline.
+ 10. Local candidate generation needs the SkillRet split of the round (test split, about 124 MB, for FINAL_1000 and
+     FRESH_1000; train split, about 242 MB, for CALIBRATION_600) and the MiniLM model (about 90 MB), obtained by
+     the user, and the large --realdata extras.
+ 11. Library versions other than those pinned may change the last digits of bootstrap or optimiser output; the
+     reproduction checks then report the difference.
+ 12. The full adaptive BAH search discussed as future work in the paper is not implemented. The shipped controller
+     is the two-action router (RAG or one Jev request) evaluated in the paper.
+ 13. The propositions of the paper are not formally verified by this code; REPRODUCIBILITY.txt maps them to code
+     and to data checks of their premises.
+
+Research-core tests
+ 14. Three research-core tests are skipped because they need research-server tooling that is not shipped; three
+     test modules for that tooling were removed (research_core/FROZEN_CODE_MANIFEST.json).
+ 15. The research-core tests need the core requirements, including typesafe-sdk and its dependency httpx2.
+ 16. research_core/ is shipped byte-identical to the frozen release, comments and docstrings included: its source
+     files are bound by SHA-256 in the calibrated model, the candidate identities and the preregistration.
+
+Key protection
+ 17. A process killed without warning (SIGKILL, power loss) skips the post-run key check. Keys are redacted at the
+     SDK and error boundaries before anything is written; the post-run check is a second line of protection.
+ 18. The credential store is used through the keyring package. The flows were tested with an in-memory store; the
+     real System Keychain, Windows Credential Manager and Secret Service were not exercised by the tests.
+
+Remote execution (optional)
+ 19. Tested with an isolated OpenSSH server started by the tests on 127.0.0.1 (macOS, without root) with mock
+     sbatch, squeue, scancel and nvidia-smi commands, and on one Linux server reached through a sandboxed ssh
+     account (each session in its own process namespace) with the Fake Provider only: deployment, Persistent SSH
+     runs with synthetic and SkillRet candidates, stop, a lost connection, download and local/remote equivalence.
+     Not tested: a real SLURM cluster, GPU execution, Windows clients, Live runs on a server, and Detached
+     Process on a real server that keeps detached processes alive (only on the local test server).
+ 20. Interactive authentication (password or one-time code through the SSH_ASKPASS dialog) was not tested; the
+     test server cannot offer it without root.
+ 21. Windows: no shared SSH connection (ControlMaster), so each action opens its own connection.
+ 22. A GPU chosen under Device is reserved for the run (CUDA_VISIBLE_DEVICES) but not used: the frozen MiniLM
+     encoder runs on the CPU, and the GUI says so.
+ 23. SLURM is the only supported scheduler; PBS/SGE and LSF are detected and reported as unsupported. A Live run
+     through SLURM needs the key in a server environment variable (the session key is not passed to batch jobs).
+ 24. A remote Live run reserves and settles its budget in a ledger on the server, separate from the local ledger;
+     the Live Monitor shows the server ledger's costs from the run events.
+ 25. Stop is a job-scoped request carrying the run's own token: the supervisor on the server signals only its own
+     worker, or SLURM cancels the job. A run whose connection was lost is never resubmitted; without an exit
+     record its state stays Unknown.
+ 26. Persistent SSH: a run ends when its connection ends (closing the app, the computer sleeping, a network
+     failure). On servers that end a whole session at once, no exit record can be written and the state stays
+     Unknown. Long runs need a stable connection; use SLURM where the server offers it.
+ 27. Jobs started by 1.0.0rc4 carry no stop token: they are shown as Unknown and are never signalled.
+ 28. Detached Process is offered only after Check Process Modes, which starts a short probe process in
+     <Remote Working Directory>/diagnostics; its result is stored on this computer per server and folder.
+ 29. The dependency check finds packages by name without importing them: a package that is installed but broken
+     is reported only when the run imports it (locally as an error dialog; on a server as a FAILED job with
+     the import error). On a server the check uses the last probe, read again once if it reports a missing
+     package; if the probe could not list the packages, the run is submitted without this check.

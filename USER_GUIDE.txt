@@ -1,0 +1,179 @@
+JEV-BAH USER GUIDE
+==================
+
+This guide operates Jev-BAH 1.0.0rc5 step by step. README.txt explains the method and the source layout.
+Commands are for macOS and Linux; on Windows use install.bat, launch.bat and .venv\Scripts\python.exe.
+
+  Workflow A   Offline reproduction           no data download, no API key, no cost
+  Workflow B   Local Fake experiment          SkillRet candidates on this computer, synthetic responses, no cost
+  Workflow C   Remote Fake experiment         the same run on your own Linux server over SSH, no cost
+  Workflow D   Live Provider experiment       paid requests to the TypeSafe Jev API with your own key
+
+
+WORKFLOW A: OFFLINE REPRODUCTION
+--------------------------------
+Install
+  git clone https://github.com/samsonliu11/Jev-BAH.git
+  cd Jev-BAH
+  ./install.sh
+
+Reproduce from the command line
+  .venv/bin/python run.py --offline --no-color
+  Expected end of output:
+    [ OK ] Result                     REPRODUCED (8/8 checks)
+    [INFO] Output                     ~/Jev-BAH-Public-Runs/offline-reproduction-<UTC time>
+  Add --output DIR to write elsewhere and --formats png,pdf,svg to choose figure formats.
+
+Reproduce in the GUI
+  1. ./launch.sh
+  2. Home: press Offline Reproduction.
+  3. Results: the table lists each metric with evidence HISTORICAL; the note below it gives the status and
+     folder. Press Export Figures or Export Results to write figures-<time>/ or tables-<time>/ into the Output
+     folder. Press Open Run Folder to open the reproduction folder.
+
+Generated reports (offline-reproduction-<UTC time>/)
+  offline_reproduction.json      all recomputed results, the 8 checks and the status
+  reproduction_checks.csv        one row per check: round, check, PASS or FAIL, first difference
+  FINAL_1000_policy_metrics.csv  Hit@1, exact-set accuracy, Jev calls, cost, latency and utility per policy
+  FRESH_1000_policy_metrics.csv  the same for FRESH_1000
+  figures/                       PNG, PDF and SVG figures
+
+
+WORKFLOW B: LOCAL FAKE EXPERIMENT
+---------------------------------
+Install with the realdata extras
+  ./install.sh --realdata
+  ./launch.sh
+
+Dataset setup (Dataset page)
+  1. SkillRet: press Download (FINAL_1000, FRESH_1000 and Custom use the test split, about 124 MB) and confirm
+     the dialog, or press Choose… and select a folder that contains data/queries/test.jsonl and
+     data/skills/test.jsonl, then press Verify.
+  2. Expected status: SkillRet (test) all files verified; queries_test VERIFIED; skills_test VERIFIED.
+
+Model setup (Dataset page)
+  3. Dense Model (MiniLM): press Download and confirm, or press Choose… with a local copy of
+     sentence-transformers/all-MiniLM-L6-v2, press Verify, then Import.
+  4. Expected status: Dense model, 10 files verified.
+  5. Keep Reuse a verified corpus index checked. The first run encodes the skill corpus; later runs reuse it.
+
+Configure the experiment (Experiment page)
+  6. Mode: Custom. Custom N: 20. Label: local-fake.
+  7. Provider: Fake Provider (synthetic, no cost).
+  8. Candidates: SkillRet (BM25 + dense RRF, top 20, local).
+  9. Execution: Local. Output: keep ~/Jev-BAH-Public-Runs or press Choose….
+ 10. Press Review Plan. Expected: 20 tasks, no problem listed.
+
+Run and check (Live Monitor, Results)
+ 11. Live Monitor: press Start Run. Retrieval (RAG) runs through its stages (Validating Dataset, Loading Dataset,
+     Building BM25 Index, Loading MiniLM, Encoding Skills, Building Dense Index, Encoding Queries, Computing
+     Similarities, RRF Fusion, Preparing Candidates), then Phase A — Agreement Gate and Phase B — Completion.
+ 12. Expected final state: TESTED_WITH_FAKE_PROVIDER, "Actual API Expenditure 0 USD", a simulated cost, and
+     Phase A + Phase B requests equal to 20.
+ 13. Press Open Folder. The run folder public-fake-CUSTOM-<UTC time>-<id>/ holds RUN_CONFIG.json, events.jsonl,
+     PUBLIC_RUN_SUMMARY.json, rag/candidates.json and execution/ (paired_records.json, evaluation.json,
+     RESULT.json, RECONCILIATION.json). Results shows the run's metrics with evidence SYNTHETIC.
+
+Without the realdata extras, select Candidates: Synthetic (Fake Provider only); steps 1 to 5 are then not needed.
+The command-line equivalent of a synthetic run is:
+  .venv/bin/python run.py --fake-demo --tasks 20
+
+
+WORKFLOW C: REMOTE FAKE EXPERIMENT
+----------------------------------
+Requirements: the OpenSSH client on this computer; a Linux server with Python 3.10-3.12 and venv; an account that
+can log in with ssh-agent, a key file or your ssh config. The values below are examples.
+
+SSH configuration (Server Configuration page)
+  1. Execution Mode: Remote Execution (SSH).
+  2. Server: Hostname / IP server.example.org, SSH Port 22, Username researcher, Authentication agent
+     (or key with SSH Key File, or config with SSH Config Host).
+  3. Remote Working Directory: ~/jevbah-work (a dedicated, empty folder). Remote Python: python3.
+     CPU Threads: 4. Device: cpu. Remote API Credential: none.
+  4. Process Mode: Persistent SSH. The run lives inside an SSH connection that the app keeps open, so keep the app
+     running and the computer awake until the run ends.
+
+Connect
+  5. Press Test Connection. A dialog shows the server's host key fingerprint; compare it with the fingerprint
+     reported by the server administrator and confirm. The status list shows the server, Python and folder.
+  6. Press Connect. Optionally press Refresh Resources to see CPU, RAM, disk and GPU.
+
+Deploy and install
+  7. Deployment: press Deploy. The release is uploaded and every file hash is checked.
+  8. Press Install Dependencies and confirm. A venv is created in ~/jevbah-work/venv and the pinned requirements
+     are installed (the server downloads them from PyPI).
+  9. Press Verify. Expected: version 1.0.0rc5, mismatched 0, and the installed modules.
+
+Data
+ 10. Remote Data: press Upload Local Copies to send the SkillRet split and MiniLM files verified in Workflow B,
+     or On the server: press Download SkillRet and Download Model.
+ 11. Remote Data: press Check. Expected: SkillRet and model verified on the server.
+
+Run
+ 12. Experiment page: Mode Custom, Custom N 20, Label remote-fake, Fake Provider, Candidates SkillRet,
+     Execution Remote (Server Configuration). Press Review Plan.
+ 13. Live Monitor: press Start Run. The run is submitted once; the banner shows Execution on the server.
+ 14. Monitor progress on the same page. If the network drops, press Reconnect, then Refresh. A run is never
+     resubmitted automatically; a run whose connection ended without an exit record is shown as UNKNOWN.
+ 15. To cancel, press Stop and confirm; only this job is signalled.
+
+Download
+ 16. When the state is COMPLETED, press Download Results. The run folder is copied to
+     <Output>/remote-<job id>/<run id>/ and checked against the server's manifest; Results then shows the
+     downloaded run.
+
+
+WORKFLOW D: LIVE PROVIDER EXPERIMENT
+------------------------------------
+A Live run sends paid requests to jev-1.14.0 (USD 0.042 per million input tokens, output free; check the current
+price first). It needs the realdata extras, a verified SkillRet split and MiniLM model (Workflow B, steps 1 to 5)
+and a TypeSafe API key.
+
+API configuration (API Configuration page)
+  1. Choose one key source:
+       Key field, then Use Key                    kept in memory for this session only
+       Variable TYPESAFE_API_KEY, then Load from Environment
+       Import API Key from .env…                  reads only the named variable from the chosen file
+       Load from Credential Store                 a key saved earlier with Save to Credential Store (live extras)
+  2. Expected: "API Key: Configured" and, after the automatic free check, "TLS Connection: Connected". The check
+     sends no request; "API Authentication: Unverified" stays until a confirmed Live run uses the key.
+
+Dataset verification (Dataset page)
+  3. Press Verify for SkillRet and for the Dense Model. Both must show verified.
+
+Experiment configuration (Experiment page)
+  4. Mode: Custom, Custom N 20, Label live-20 (or Paper Reproduction with a Round for a full round).
+  5. Provider: Live Experiment (TypeSafe API, paid). Candidates: SkillRet. Execution: Local.
+
+Budget (Budget page)
+  6. Max Requests: 20. Max USD: 0.03 (each request reserves 0.001376256 USD; 20 x 0.001376256 = 0.0275).
+     Max Minutes: optional.
+  7. Fixed Safety Settings: stop on unknown-state request, no retry of possibly billed requests, worst-case
+     reservation before dispatch. These cannot be changed.
+
+Review the plan (Experiment page)
+  8. Press Review Plan. Check tasks, request limit, worst-case cost and that no problem is listed. Typical
+     problems: USER_LIMITS_REQUIRED, LIMITS_BELOW_PLANNED_RUN, SKILLRET_DATA_NOT_VERIFIED,
+     DENSE_MODEL_NOT_VERIFIED, LIVE_REQUIRES_REAL_SKILLRET_CANDIDATES.
+
+Start explicitly (Live Monitor)
+  9. Press Start Run. The Confirm Live Experiment dialog shows round, tasks, worst-case cost and request limit.
+ 10. Type the phrase exactly as shown, for example RUN CUSTOM 20 REQUESTS MAX USD 0.03, and press Start Paid Run.
+     Cancel, or a different phrase, sends nothing.
+
+Monitor
+ 11. The page shows Phase A and Phase B, Request Count against the limit, Actual API Expenditure (settled),
+     Reserved, Not Yet Settled, Unknown-State Exposure and Remaining Internal Budget in USD. The run stops at the first request with an unknown outcome and never
+     retries it; it also stops when a limit is reached. Stop ends it after the current task.
+
+Results
+ 12. Open Folder: public-live-CUSTOM-<UTC time>-<id>/ with the same files as a Fake run; costs are LIVE.
+ 13. Budget page: Show Ledger and Costs lists all Live requests of this computer. The local programme ledger
+     refuses runs that would take the total above 40 USD.
+ 14. Remote Live runs follow Workflow C with Provider Live Experiment and Remote API Credential server_env (the key
+     in a server environment variable) or session_key (sent with your consent for each run). The server keeps its
+     own ledger.
+
+Credentials: a key is never written to settings, logs, command lines or run folders. A file that still contains
+the key after a run is moved to QUARANTINE_SECRET_FOUND/ and the run is marked SECRET_GUARD_FAILED. Delete a saved
+key with Delete from Credential Store.

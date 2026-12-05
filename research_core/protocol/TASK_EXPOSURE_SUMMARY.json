@@ -1,0 +1,124 @@
+{
+ "built_at": "2026-11-14T13:26:51",
+ "class_counts": {
+  "SRA|dev|DEVELOPMENT_AND_CALIBRATION_REUSED": 540,
+  "SRA|test|TEST_AGGREGATES_VIEWED_HISTORICALLY": 4860,
+  "SkillRet|test|UNEXPOSED": 4392,
+  "SkillRet|train|DEVELOPMENT_REUSED": 819,
+  "SkillRet|train|EXPLORATORY_REUSED_VALIDATION": 769,
+  "SkillRet|train|FAMILY_EXPOSED": 1315,
+  "SkillRet|train|LIVE_EXPOSED": 12,
+  "SkillRet|train|UNEXPOSED": 60344
+ },
+ "draw_rejections": {
+  "CALIBRATION_600:family_already_taken": 4
+ },
+ "evidence": {
+  "id_scan": "work/exposure_scan.json",
+  "result_files_scanned": 25127,
+  "scan_time": "2026-11-14T08:36:02",
+  "skillret_test_ids_found_in_any_result_artifact": 0,
+  "train_ids_found_outside_used_split_that_are_not_family_ids": 0,
+  "unexposed_labelled_tasks_with_artifact_occurrence": 0
+ },
+ "input_hashes": {
+  "external_split": "288a4347388c9f47458198eae55db76435ad51f08fad67d07d3fc8ff246bcb0f",
+  "queries_test": "4d07a35f40e597f8468c6dab480c95a1f9b40ecbde80274081ba2e7c643d0f6d",
+  "queries_train": "e1189e402c74d11ba57af3bbc60308cc4a9b51f29f2de265e541d0599067624c",
+  "skills_test": "1960453e422e4ba01977197580934ca3c02b2ac302dfa9c0d074707d961b7c81",
+  "skills_train": "b4978863f6c36c1d42af4a779f86b8e5809b4709c353aa698ec494e3ed663a2b",
+  "source_manifest": "812c87d772eee18bbaaa3e5b63aad996b4d7bea373e5b857a27951183beffc9a"
+ },
+ "leakage_diagnostics": {
+  "CALIBRATION_600": {
+   "families_shared_with_used_1600": 0,
+   "gold_count_distribution": {
+    "1": 177,
+    "2": 189,
+    "3": 234
+   },
+   "gold_skill_mentions": 1257,
+   "gold_skills_also_gold_in_used_1600": 239,
+   "tasks": 600,
+   "tasks_with_any_gold_skill_shared_with_used_1600": 208
+  },
+  "FINAL_1000": {
+   "families_shared_with_any_train_task": 0,
+   "gold_count_distribution": {
+    "1": 481,
+    "2": 400,
+    "3": 119
+   },
+   "gold_labels_read_by_this_tool": false,
+   "skill_corpus": "SkillRet TEST skills (6,006)",
+   "tasks": 1000,
+   "test_skill_ids_also_in_train_corpus": 0
+  },
+  "PILOT_100": {
+   "families_shared_with_used_1600": 0,
+   "gold_count_distribution": {
+    "1": 37,
+    "2": 30,
+    "3": 33
+   },
+   "gold_skill_mentions": 196,
+   "gold_skills_also_gold_in_used_1600": 38,
+   "tasks": 100,
+   "tasks_with_any_gold_skill_shared_with_used_1600": 33
+  }
+ },
+ "prospective_sets": {
+  "CALIBRATION_600": {
+   "file": "CALIBRATION_600_task_ids.txt",
+   "n": 600,
+   "sha256": "65fb33f05fb3f761bdc3560c2f96cc8346ad056f8183bee2836115e5bcb5b742"
+  },
+  "FINAL_1000": {
+   "file": "FINAL_1000_task_ids.txt",
+   "n": 1000,
+   "sha256": "cca46045a643f9c3cd6cc1949213be47d47b38d34782d31f80c6933d2e5a6bc1"
+  },
+  "PILOT_100": {
+   "file": "PILOT_100_task_ids.txt",
+   "n": 100,
+   "sha256": "77dcb0116415caa71721e7e1c4a11c9a57482a317b2b8ac30db036cf6ba9eb53"
+  }
+ },
+ "registry_file": "TASK_EXPOSURE_REGISTRY.jsonl.gz",
+ "registry_sha256": "eb721dceb2d36a74305a372fda4316140b132fe0bc09cb6f6c8bec08ec5f446a",
+ "rows": 73051,
+ "sampling": {
+  "near_duplicate_rule": "token Jaccard >= 0.65 or char-trigram Jaccard >= 0.78 against the 1,600 used queries and earlier picks",
+  "one_task_per_family": true,
+  "order": "sha256(seed|SET|task_id) ascending",
+  "seed": "jev-bah-v9-prospective-20261114"
+ },
+ "schema": "jev-bah-v9-task-exposure-registry-1",
+ "skillret_used_1600": {
+  "name_leak": {
+   "dev|leak=0": 710,
+   "dev|leak=1": 109,
+   "exposed_live12|leak=0": 10,
+   "exposed_live12|leak=1": 2,
+   "validation|leak=0": 651,
+   "validation|leak=1": 118
+  },
+  "partition": {
+   "dev": 819,
+   "exposed_live12": 12,
+   "validation": 769
+  }
+ },
+ "test_pool": {
+  "eligible_tasks": 4392,
+  "queries": 4392
+ },
+ "train_pool": {
+  "eligible_tasks": 60344,
+  "families": 55402,
+  "family_exposed_unused_tasks": 1315,
+  "queries": 63259,
+  "used_families": 1600,
+  "used_tasks": 1600
+ }
+}

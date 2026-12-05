@@ -1,0 +1,5 @@
+#optional: live experiment (paid typesafe api)
+-r ../requirements.txt
+typesafe-sdk==0.7.5
+#optional: os credential store
+keyring>=24

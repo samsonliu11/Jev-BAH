@@ -1,0 +1,97 @@
+{
+  "claims": {
+    "confirmatory": [
+      "H3: Holm over budgets 228/392/659; decision at 392 (CONFIRMED_VOC_BETTER iff Holm p < 0.05 and VOC - gate > 0)"
+    ],
+    "estimation": [
+      "H1",
+      "H4"
+    ],
+    "exploratory": [
+      "H5"
+    ],
+    "mechanical_verification": [
+      "H2: stage-A physical dispatches equal the gate JEV routes"
+    ]
+  },
+  "code_binding": {
+    "candidate/src/jev_bah/calibrated/confirmation.py": "14add2883f522d716e10a97ac664c302214ef244bbe236be33ccaa36f08a440f",
+    "candidate/src/jev_bah/calibrated/confirmatory.py": "d846f804e4a732dd1f43540cabc08614f7f0c51361ac636e9a1c6b83f13f3d95",
+    "candidate/src/jev_bah/calibrated/evaluation.py": "b8b2bc761b147aa41e31e74571996869f4213b82408661c9bb97ea94dbbbe624",
+    "candidate/src/jev_bah/voc/features.py": "e15d29e5008d0e15fc481e96f823885bc3d19308604452ffef58127751b1908e"
+  },
+  "created_utc": "2026-12-01T11:12:33.787689+00:00",
+  "decision_rules": {
+    "H1": "none (estimation only)",
+    "H3": "CONFIRMED_VOC_BETTER iff Holm p < 0.05 and VOC - gate > 0 at 392",
+    "stop": "first provider error stops the round (no retry, no redispatch); STOPPED rounds are reported, never re-run on FRESH_1000"
+  },
+  "design": {
+    "concurrency": 1,
+    "gold": "joined once after SELECTIONS_SEAL.json",
+    "max_usd": "1.376256000",
+    "name": "ONLINE_PRIMARY_THEN_COUNTERFACTUAL_COMPLETION",
+    "online_policy": "AGREEMENT_GATE",
+    "requests": 1000,
+    "retries": 0,
+    "stage_A": "tasks in sealed order; gate decision hash-chained and written before any dispatch for that task; Jev called only when routed; ONLINE_SEAL.json before stage B",
+    "stage_B": "one Jev call for every task skipped in stage A (counterfactual completion); exactly one request identity per task in the round"
+  },
+  "execution_status": "NOT_EXECUTED",
+  "frozen_inputs": {
+    "cal_model_sha256": "87d5363ac1baaf5cc8494f371a149ec1dbfa4494cec83a640ad5df4ce4d73473",
+    "final_evidence_run": "research-FINAL_1000-20261125T135521Z-cbdc09c8f1c6",
+    "recalibrated_model_sha256": "5bd2907c6551fcfae69cd3cce93f287e9da6764a23574250192beb136e991789",
+    "research_package_zip_sha256": "e91788813e247cfaafdc903e0655340ba44050bd95fb79f7c2c2f1328afc5f24"
+  },
+  "frozen_policy_replay": "The five V9.7 policies are also evaluated with the unchanged jev_bah.calibrated.evaluation.evaluate (continuity with FINAL_1000).",
+  "hypotheses": {
+    "H1_estimation": "Estimation only, no margin and no decision: online Agreement Gate Hit@1 minus Always-Jev Hit@1 as a paired difference with a two-sided 95% percentile bootstrap interval (10,000 resamples, seed 20261124) and exact two-sided McNemar; Jev calls, provider USD and Jev seconds saved per 1,000 tasks (online gate pays stage-A calls only); net change under the protocol primary utility (value 0.01 USD per Hit@1, latency 1e-5 USD/s) with a bootstrap 95% interval. Neither non-inferiority nor equivalence is claimed.",
+    "H2": "Stage-A physical dispatches equal the gate JEV routes; skip rate reported with Wilson 95% CI.",
+    "H3": "Batch matched budgets B = 228, 392, 659 (scaled to n): CAL-frozen myopic VOC ranking vs Agreement Gate ranking (disagree first, then low top-1/top-2 margin; ties by sha256 key); exact two-sided McNemar; Holm over the three budgets. Directional expectation from FINAL_1000: VOC > gate at 392 (primary budget of H3).",
+    "H4": "Estimation only: AUBC(similarity gate) - AUBC(CAL VOC) with task-bootstrap 95% CI conditional on the frozen orders.",
+    "H5_exploratory": "FINAL-recalibrated VOC native rule (gain > frozen threshold): calls, Hit@1, non-inferiority vs Always-Jev at 0.02; ECE/Brier of CAL and recalibrated outcome models. Its 0.02 non-inferiority field is descriptive only and carries no claim."
+  },
+  "owner_decision": {
+    "decision": "Withdraw the confirmatory non-inferiority claim for H1; report paired effect-size estimation, confidence intervals and cost-quality analysis only",
+    "option": "C",
+    "recorded_utc": "2026-12-01T11:12:33.787689+00:00",
+    "redacted_fields": [
+      "channel",
+      "options_document_sha256",
+      "options_document_content",
+      "owner_rationale"
+    ]
+  },
+  "prohibited": [
+    "refitting any model on FRESH_1000 outcomes",
+    "changing hypotheses, margin or budgets after any FRESH outcome",
+    "re-running a claimed round",
+    "reporting any H1 result as non-inferiority or equivalence",
+    "introducing an H1 margin after any FRESH outcome"
+  ],
+  "public_redaction": {
+    "original_sha256": "bc08a205c701a0b580558c1f82cff6252352980b2d2d6e2fbb0586d4e8e033af",
+    "reason": "private approval/provenance details removed; all hypotheses, decision rules, design, frozen inputs and code binding unchanged",
+    "status": "PUBLIC_REDACTED_COPY_NOT_THE_SEALED_FILE"
+  },
+  "round_id": "FRESH_1000",
+  "schema": "jev-bah-fresh-1000-confirmatory-preregistration-2",
+  "supersedes": {
+    "file": "FRESH_1000_PREREGISTRATION.json",
+    "fresh_outcomes_at_amendment": 0,
+    "kept_unchanged": true,
+    "reason": "owner option C: the 2 pp non-inferiority margin had no independent operational justification",
+    "redacted_fields": [
+      "evidence"
+    ],
+    "sha256": "f807cd68ecc6e2d0e14351fdec23c65543c5c81c2ce0577180e3f696dae89f39"
+  },
+  "task_set": {
+    "condition": "IN_DOMAIN_UNSEEN_TASKS (same split, corpus and query generator as FINAL_1000); not unseen skill families or domains",
+    "file": "FRESH_1000_task_ids.txt",
+    "n": 1000,
+    "sha256": "026ad8cd9f26a15cc0a1a9292b840a9f17e3e03301fe385260383b5dd816e93e",
+    "source": "SkillRet v1.1-review test split; eligible UNEXPOSED queries unused by PILOT_100/CALIBRATION_600/FINAL_1000; uniform draw, seed 20261624; sealed 2026-12-01 before any model output"
+  }
+}

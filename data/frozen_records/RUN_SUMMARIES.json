@@ -1,0 +1,32 @@
+{
+  "CALIBRATION_600": {
+    "status": "LIVE_COMPLETED",
+    "physical_requests": 600,
+    "stage_a_physical_requests": null,
+    "tasks_completed": 600,
+    "settled_usd": "0.056401716",
+    "unknown_usd": "0",
+    "reconciled": true,
+    "design": null
+  },
+  "FINAL_1000": {
+    "status": "LIVE_COMPLETED",
+    "physical_requests": 1000,
+    "stage_a_physical_requests": null,
+    "tasks_completed": 1000,
+    "settled_usd": "0.108341142",
+    "unknown_usd": "0",
+    "reconciled": true,
+    "design": null
+  },
+  "FRESH_1000": {
+    "status": "LIVE_COMPLETED",
+    "physical_requests": 1000,
+    "stage_a_physical_requests": 653,
+    "tasks_completed": 1000,
+    "settled_usd": "0.107390556",
+    "unknown_usd": "0",
+    "reconciled": true,
+    "design": "ONLINE_PRIMARY_THEN_COUNTERFACTUAL_COMPLETION"
+  }
+}

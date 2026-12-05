@@ -1,0 +1,135 @@
+{
+  "arms": [
+    "ALWAYS_RAG",
+    "ALWAYS_JEV",
+    "AGREEMENT_GATE",
+    "MYOPIC_VOC",
+    "RISK_AWARE_VOC"
+  ],
+  "bootstrap_refits": 64,
+  "cutoff": 20,
+  "data_split": "train",
+  "feature_declaration": "DECLARED_BEFORE_CALIBRATION_600_OUTCOMES; hypotheses inherited from exploratory PILOT_100",
+  "features": [
+    "top1_hybrid_score",
+    "top1_top2_margin",
+    "score_entropy",
+    "bm25_dense_agree_top1",
+    "top1_best_source_rank",
+    "top1_worst_source_rank",
+    "query_terms",
+    "hard_requirements",
+    "h0_hard_supported_share",
+    "h0_hard_contradicted"
+  ],
+  "final_conditions": [
+    "calibration_reconciled",
+    "CALIBRATED_model_frozen",
+    "features_frozen",
+    "independence_audit",
+    "regression_attestation",
+    "new_signature",
+    "resource_scope"
+  ],
+  "gold_timing": "After all selections and decisions are persisted and sealed",
+  "h2_policy": "Historical H2 retained for replay/regression only; no hidden extra paid calls in paired measurement",
+  "historical_cache_policy": "NO_CROSS_ROUND_REUSE",
+  "inner_folds": 5,
+  "input_hashes": {
+    "queries_train": "e1189e402c74d11ba57af3bbc60308cc4a9b51f29f2de265e541d0599067624c",
+    "skills_train": "b4978863f6c36c1d42af4a779f86b8e5809b4709c353aa698ec494e3ed663a2b"
+  },
+  "max_requests": 600,
+  "max_usd": "0.825753600",
+  "measurement": "Paired H0/H1 observations: one physical Jev Choice per task. Frozen routing policies evaluated offline; combined latency estimates are not separately executed online paths.",
+  "model": "jev-1.14.0",
+  "models": [
+    "LOGISTIC",
+    "CALIBRATED_LOGISTIC",
+    "RIDGE"
+  ],
+  "oracle": "POST_SELECTION_ONLY",
+  "outer_folds": 5,
+  "paid_execution_enabled": false,
+  "price_model": "typesafe-jev-1.14.0-input-only-r2 ESTIMATE; output cost NOT_VERIFIED",
+  "primary_model": "CALIBRATED_LOGISTIC",
+  "primary_utility": {
+    "latency_usd_per_s": 1e-05,
+    "value_usd": 0.01
+  },
+  "programme_cap_usd": "40",
+  "provider_retries": 0,
+  "provider_timeout_s": 20,
+  "rag": {
+    "bm25_b": 0.75,
+    "bm25_k1": 1.2,
+    "dense_batch_size": 32,
+    "depth": 100,
+    "rrf_constant": 60
+  },
+  "risk_quantile": 0.1,
+  "round_id": "CALIBRATION_600",
+  "schema": "jev-independent-calibration-protocol-1",
+  "seed": 20261124,
+  "sensitivity_scenarios": [
+    {
+      "latency_usd_per_s": 0.0,
+      "value_usd": 0.001
+    },
+    {
+      "latency_usd_per_s": 1e-05,
+      "value_usd": 0.001
+    },
+    {
+      "latency_usd_per_s": 0.0001,
+      "value_usd": 0.001
+    },
+    {
+      "latency_usd_per_s": 0.0,
+      "value_usd": 0.01
+    },
+    {
+      "latency_usd_per_s": 1e-05,
+      "value_usd": 0.01
+    },
+    {
+      "latency_usd_per_s": 0.0001,
+      "value_usd": 0.01
+    },
+    {
+      "latency_usd_per_s": 0.0,
+      "value_usd": 0.1
+    },
+    {
+      "latency_usd_per_s": 1e-05,
+      "value_usd": 0.1
+    },
+    {
+      "latency_usd_per_s": 0.0001,
+      "value_usd": 0.1
+    },
+    {
+      "latency_usd_per_s": 0.0,
+      "value_usd": 1.0
+    },
+    {
+      "latency_usd_per_s": 1e-05,
+      "value_usd": 1.0
+    },
+    {
+      "latency_usd_per_s": 0.0001,
+      "value_usd": 1.0
+    }
+  ],
+  "skill_count": 10123,
+  "statistical_plan": {
+    "bootstrap_pairs": 10000,
+    "family": "6 comparisons: 3 adaptive policies x 2 baselines; Holm by endpoint",
+    "mcnemar": "exact two-sided",
+    "primary_endpoint": "utility; superiority requires corrected evidence against both baselines",
+    "seed": 20261124,
+    "tuning_on_final": "PROHIBITED"
+  },
+  "task_count": 600,
+  "task_sha256": "65fb33f05fb3f761bdc3560c2f96cc8346ad056f8183bee2836115e5bcb5b742"
+}

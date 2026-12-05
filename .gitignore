@@ -1,0 +1,57 @@
+#python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+#editor and operating-system files
+.DS_Store
+.vscode/
+.idea/
+
+#credentials, keys and ssh host files
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+id_ecdsa*
+id_ed25519*
+known_hosts
+
+#logs and build outputs
+*.log
+dist/
+build/
+*.egg-info/
+
+#files moved aside by the post-run key check
+QUARANTINE_SECRET_FOUND/
+
+#app data when JEVBAH_HOME points into the repository: settings, ssh state, ledgers, job records, caches
+/settings.json
+/ssh/
+/ledger/
+/remote_jobs/
+/remote_capabilities/
+/index_cache/
+
+#downloaded datasets and model weights
+/datasets/
+/models/
+*.safetensors
+
+#run outputs when --output or JEVBAH_OUTPUT points into the repository
+/Jev-BAH-Public-Runs/
+/public-fake-*/
+/public-live-*/
+/public-remote-*/
+
+#sqlite ledgers and other local databases
+*.sqlite
+*.sqlite3
+*.sqlite.anchor.json
+*.db

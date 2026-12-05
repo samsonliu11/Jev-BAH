@@ -1,0 +1,18 @@
+{
+  "design": "ONLINE_PRIMARY_THEN_COUNTERFACTUAL_COMPLETION",
+  "error": null,
+  "fake_provider": false,
+  "ledger_rows": 1000,
+  "physical_requests": 1000,
+  "problems": [],
+  "real_paid_requests": 1000,
+  "reconciled": true,
+  "round_id": "FRESH_1000",
+  "run_id": "research-FRESH_1000-SANITIZED-FIXTURE",
+  "settled_usd": "0.107390556",
+  "stage_a_physical_requests": 653,
+  "status": "LIVE_COMPLETED",
+  "tasks_completed": 1000,
+  "unknown_usd": "0",
+  "verified_execution": true
+}

@@ -1,0 +1,19 @@
+schema: jev-bah-v9-experiments-1
+version: Jev-BAH-V9-RAGFirst
+seed: 20261114
+bootstrap_samples: 2000
+evidence_class: EXPLORATORY_REUSED_VALIDATION
+primary_metric: RequiredSetExactSuccess
+groups:
+  B0: {method: BM25 Only, jev: false}
+  B1: {method: Dense Only, jev: false}
+  B2: {method: Frozen Hybrid RAG, jev: false}
+  B3: {method: Hybrid + Jev Choice, jev: mock_only}
+  B4: {method: Hybrid + Jev Body-Aware, jev: mock_only}
+  B5: {method: Hybrid + Structured Verification, jev: mock_only}
+  B6: {method: Selective Jev-BAH, jev: shadow_only}
+  B7: {method: Simple Threshold Gate, jev: shadow_only}
+  B8: {method: Body-aware Non-Jev Control, jev: false}
+live_accuracy_status: NOT_MEASURED
+paid_api_allowed: false
+

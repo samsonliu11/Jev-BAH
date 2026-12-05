@@ -1,0 +1,108 @@
+REPRODUCIBILITY
+===============
+
+1. WHAT IS FROZEN
+-----------------
+research_core/src/jev_bah is the algorithm package of research release V9.8.2. Every file is listed in
+research_core/FROZEN_CODE_MANIFEST.json with its original and shipped SHA-256 and a status:
+  VERBATIM   byte-identical to V9.8.2 (all algorithm, routing, statistics, evaluation, retrieval and ledger code)
+  PATCHED    changed only for portability or security (no algorithm change); each change is described
+  RENAMED    test files renamed so they no longer collide; content unchanged except where described
+The calibrated model data/models/CALIBRATION_600_calibrated_model.json is JSON (no pickle); its embedded code
+hashes are checked against the shipped feature and router code before every use. The FRESH_1000 preregistration
+(V9, sealed) and the public redacted copy of the V2 preregistration are in research_core/protocol; the code
+binding of the V2 preregistration is verified against the shipped files (tests/test_scientific_consistency.py).
+
+Frozen settings: Hybrid retrieval BM25 (k1 1.2, b 0.75) + MiniLM-L6-v2 dense, reciprocal rank fusion (k 60,
+depth 100), 20 candidates per task; Agreement Gate (route to RAG when the BM25 and dense top-1 agree, otherwise
+Jev); Jev request H1 (metadata choice, empty context), model jev-1.14.0; worst-case reservation 0.001376256 USD
+per request; FRESH_1000 design: Phase A online gate on all tasks, Phase B counterfactual completion of every
+bypassed task, at most one dispatch per task.
+
+2. HOW TO REPRODUCE
+-------------------
+  python run.py --offline                     (GUI: Offline Reproduction)
+The frozen code recomputes, from data/frozen_records (derived per-task records of the real runs):
+  CALIBRATION_600  calibrated-model refit (models, bootstrap, out-of-fold predictions, thresholds)
+  FINAL_1000       frozen routes, evaluation
+  FRESH_1000       frozen routes, confirmatory scores, H1-H5 analysis, evaluation, Phase A/B counts
+and compares each with the result file of the original run: 8 comparisons; status REPRODUCED when all match
+(tolerance 1e-12, 1e-9 for refit parameters). The headline numbers shown afterwards (for FRESH_1000: Always-RAG,
+Always-Jev, online gate and oracle Hit@1, the repair-regression matrix, Phase A/B counts, H1-H5 decisions, cost)
+are read from the recomputed output, not typed into the program.
+
+The candidate lists themselves can also be rebuilt from SkillRet (Dataset page and --realdata extras). During
+release testing the frozen candidate builder was run on the hash-verified SkillRet test split and MiniLM copy for
+all 1000 FRESH tasks: candidate hashes, candidate lists, fused scores and routing features were identical to the
+frozen live records (0 mismatches).
+
+3. WHAT CANNOT BE REPRODUCED OFFLINE
+------------------------------------
+The Jev responses come from a paid third-party service. The records keep, per task, whether the Jev choice was
+correct, its tokens, cost and timing, but not the selected identifiers or provider request identifiers (excluded
+from redistribution). A new live run re-queries the current service: the model may have changed, and the sealed
+FRESH_1000 task set is already exposed, so a new run is a replication, not the confirmatory experiment.
+The full adaptive BAH search described as future work is NOT implemented in this release; the shipped controller
+is the two-action router (RAG or one Jev request) evaluated in the paper.
+
+4. PROPOSITIONS: WHERE THEY LIVE IN CODE AND WHICH DATA CHECKS COVER THEM
+--------------------------------------------------------------------------
+The propositions are proved in the paper. This release does NOT formally verify them. It links each to the code
+that implements its premises and to the automatic checks (offline property checks, run on every --offline, and
+tests) that would fail if a premise were violated in the frozen records. Two manuscript versions exist; both are
+mapped by name.
+
+Current manuscript (8 propositions)
+  Finite candidate space
+      code   research_core/src/jev_bah/retrieval/hybrid.py, retrieval/candidate_store.py (cutoff 20),
+             calibrated/rag.py validate() (exactly 20 unique corpus identifiers), selection/rag_selector.py,
+             selection/jev_choice.py (answer must be an option of the candidate set)
+      checks property check "finite candidate space" (all rounds); tests/test_scientific_consistency.py::
+             test_frozen_retrieval_constants; research_core tests test_retrieval.py, test_candidate_store.py,
+             test_jev_choice.py
+  Exact-budget optimality
+      code   calibrated/confirmatory.py order() (score descending, frozen hash tie key) and batch_hits()
+             (the top-B tasks are routed to Jev); calibrated/confirmation.py tie_key()
+      checks the H3 matched-budget analysis is recomputed and must match (FRESH offline check);
+             property check "exact-budget allocation endpoints"; tests/test_offline.py::test_budget_curve_endpoints
+  Candidate coverage
+      code   evaluation/metrics.py, evaluation/gold_semantics.py
+      checks property check "candidate coverage: Hit@1 implies a gold skill among the 20 candidates" (all rounds)
+  Conditional one-step regret
+      code   voc/controller.py deployable_decision(), calibrated/evaluation.py routes() (MYOPIC_VOC,
+             RISK_AWARE_VOC), calibrated/models.py estimates()
+      checks frozen routes recomputed and compared (FINAL_1000, FRESH_1000); calibrated-model refit compared
+             (CALIBRATION_600). The bound itself is a property of exact Q-values and is not checkable from data.
+  Observed two-action oracle
+      code   calibrated/confirmatory.py analyze() (oracle_two_action), evaluation/oracle_bounds.py
+      checks property check "observed two-action oracle bounds every routing policy" (FINAL_1000, FRESH_1000)
+  Finite phase-level termination
+      code   calibrated/confirmation.py execute_confirmation() (Phase A loop over n tasks, seal, Phase B over the
+             bypassed tasks only, FRESH_HARD_DISPATCH_CEILING, FRESH_STAGE_A_DISPATCH_MISMATCH)
+      checks property check "finite phase-level termination" (FRESH_1000); tests/test_engine_fake.py
+             (full Fake FRESH run: Phase A + Phase B = n, dispatch ceiling, cancel and limit stops)
+  Prefix expansion
+      code   retrieval/hybrid.py (fixed fused ranking, ties by identifier), selection/rag_selector.py (first element)
+      checks property check "fixed-order selection" (premise: RAG returns the first element of the fixed ranking).
+             Coverage monotonicity in K needs gold labels beyond the top 20 and is not re-checked offline.
+  Internal ledger exposure
+      code   controller/budget_guard.py ProgrammeBudgetLedger reserve()/settle() (reserve before dispatch,
+             serialised transactions, programme cap), provider/gateway.py, runtime/ledger_adapter.py
+      checks property check "internal ledger exposure" (all rounds: per-task settled USD sums to the ledger total,
+             no unresolved exposure, below the cap); tests/test_engine_fake.py; research_core tests
+             test_budget.py, test_budget_remediation.py, test_cache_identity_and_concurrency.py
+
+Earlier manuscript version (7 propositions), same mapping by name:
+  Finite candidate space           -> as above
+  Finite-step termination          -> "Finite phase-level termination" above
+  Ledger budget invariance         -> "Internal ledger exposure" above
+  Candidate coverage bound         -> "Candidate coverage" above
+  Conditional one-step regret      -> as above
+  Observed two-action oracle       -> as above
+  Prefix expansion                 -> as above
+
+5. ENVIRONMENT USED FOR THE REPORTED NUMBERS
+--------------------------------------------
+Python 3.12.9, numpy 1.26.4, scipy 1.15.3, scikit-learn 1.6.1 (pinned in requirements.txt). The offline
+reproduction was also run with Python 3.12.7 / scipy 1.13.1 / scikit-learn 1.5.1: REPRODUCED (8/8). Other versions may differ in the last digits of
+bootstrap or optimiser output; the comparison tolerances above make such differences visible rather than hiding them.

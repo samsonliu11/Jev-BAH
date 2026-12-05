@@ -1,0 +1,31 @@
+schema: jev-bah-h2-remediation-config-1
+protocol: H2_REMEDIATION_V1
+status: DRAFT_NOT_APPROVED          # paid live use of this profile is refused until a human approves the protocol
+components:
+  requirement_extractor: jev-bah-h2-requirement-extractor-1
+  capability_evidence: jev-bah-h2-capability-evidence-1
+h2a:
+  version: jev-bah-h2a-lexical-baseline-2
+  evidence_budget_bytes: 400            # unchanged from the preregistered H2a/H2b evidence budget
+  tokenizer: retrieval.bm25.terms       # frozen tokenizer semantics
+h2b:
+  version: jev-bah-h2b-acceptance-2
+  evidence_budget_bytes: 400
+  model_request: R7_H2B_COMPACT_STRUCTURED_UNCHANGED
+  fallback: H0
+h2c:
+  version: jev-bah-h2c-verification-2
+  mode: LOCAL_ONLY                      # provider verification disabled until independently validated
+  verifier_validation: null             # {status: VALIDATED, unsupported_precision_lower: x} from an approved study
+  min_unsupported_precision: 0.9        # declared requirement, not tuned
+  max_provider_calls: 1
+  evidence_budget_bytes: 6000
+svoc:
+  version: jev-bah-h2-selective-voc-1
+  calibration_artifact: null            # path relative to candidate/, produced by scripts/calibrate_selective_voc.py
+  calibration_artifact_sha256: null
+  value_per_correct_selection_usd: null # V: must be declared by the protocol reviewer (lambda_c = 1/V CSU per USD)
+  latency_weight_csu_per_second: null   # lambda_t: must be declared by the protocol reviewer
+  verify_enabled: false
+  max_physical_calls_per_task: 2
+  baseline_authorized_when_uncalibrated: true   # uncalibrated controller executes H0 only (fail-closed)

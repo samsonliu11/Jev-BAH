@@ -1,0 +1,5 @@
+#optional: local skillret candidates (bm25 + minilm dense rrf)
+-r ../requirements.txt
+sentence-transformers==3.4.1
+transformers==4.48.3
+torch>=2.2,<2.6

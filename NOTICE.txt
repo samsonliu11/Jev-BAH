@@ -1,0 +1,8 @@
+Jev-BAH
+Copyright 2026 Samson Liu
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The Apache License applies to the original Jev-BAH source code, scripts, tests and documentation in this
+repository. Third-party software, datasets, models and services keep their own licences and terms, and records
+derived from them are described in THIRD_PARTY_NOTICES.txt.

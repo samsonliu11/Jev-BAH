@@ -1,0 +1,96 @@
+THIRD-PARTY NOTICES
+===================
+
+Jev-BAH is licensed under Apache-2.0 (LICENSE, NOTICE.txt). That licence covers the original Jev-BAH code,
+scripts, tests and documentation only. The components below keep their own licences and terms. Licences and
+revisions were checked on 2026-12-05.
+
+1. PYTHON PACKAGES (not bundled; installed from PyPI into ./.venv by the installer)
+-----------------------------------------------------------------------------------
+Licence as declared in the installed package metadata.
+
+  Core (requirements.txt)
+    numpy 1.26.4                 BSD-3-Clause
+    scipy 1.15.3                 BSD-3-Clause
+    scikit-learn 1.6.1           BSD-3-Clause
+    matplotlib 3.10.7            Matplotlib License (PSF-based)
+    PyYAML 6.0.3                 MIT
+    filelock 4.2.4               MIT
+    certifi 2026.11.20           MPL-2.0
+    truststore 0.10.5            MIT
+    pytest 9.2.0                 MIT
+    typesafe-sdk 0.7.5           MIT (official TypeSafe client; used for Live runs and, with an in-process mock
+                                 transport, for Fake Provider runs)
+  Optional (requirements/realdata.txt)
+    sentence-transformers 3.4.1  Apache-2.0
+    transformers 4.48.3          Apache-2.0
+    torch 2.2 to 2.5             BSD-3-Clause
+  Optional (requirements/live.txt)
+    keyring >=24                 MIT
+  Standard library
+    Python and Tkinter           PSF License; Tcl/Tk licence (BSD-style)
+
+2. DATASETS (not bundled; downloaded and verified by the user)
+--------------------------------------------------------------
+  SkillRet benchmark
+    Source     https://huggingface.co/datasets/anonymous-ed-benchmark/SKILLRET
+    Revision   2952a620e1ed7cd7037934d96ac918f44da03e1e (v1.1-review)
+    Licence    Apache-2.0 (dataset card). Each skill document keeps the licence of its source repository
+               (MIT or Apache-2.0), recorded in its license field. Copyright the SkillRet authors.
+    Splits     CALIBRATION_600 and PILOT_100 use the train split; FINAL_1000 and FRESH_1000 use the test split.
+    Included   No SkillRet query or skill text. The release contains SkillRet query identifiers, opaque skill
+               identifiers derived from SkillRet identifiers, and quantities computed from SkillRet by the
+               Jev-BAH experiments (data/frozen_records, research_core/protocol). These are modified, derived
+               records, not the original dataset. Apache-2.0 text: LICENSE.
+
+  SRA-Bench
+    Source     https://huggingface.co/datasets/WeihangSu/SRA-Bench
+    Revision   6143f2634eb284955ce312213bac24b582d039f3
+    Licence    MIT (dataset card, which links to https://github.com/oneal2000/SR-Agents/blob/main/LICENSE).
+               Copyright (c) 2026 Weihang Su. The licence text is reproduced in section 5.
+    Included   Only 5,400 task identifiers (dev 540, test 4,860) in research_core/protocol/
+               TASK_EXPOSURE_REGISTRY.jsonl.gz, recorded as exposure bookkeeping from earlier project stages.
+               No SRA-Bench instance text.
+
+3. MODEL (not bundled)
+----------------------
+  all-MiniLM-L6-v2
+    Source     https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2
+    Licence    Apache-2.0 (model card)
+    Included   Only file names and SHA-256 values in data/models/minilm_manifest.json. The weights hash
+               (model.safetensors) equals the upstream file.
+
+4. EXTERNAL SERVICE
+-------------------
+  TypeSafe Jev API (jev-1.14.0), TypeSafe AI, Inc.
+    Terms      Master Customer Agreement https://typesafe.ai/legal/mca and Acceptable Use Policy
+               https://typesafe.ai/legal/acceptable-use-policy. Live Experiment runs use your own account and
+               key under these terms.
+    Included   No provider credentials, request identifiers or Jev selections. The frozen records contain the
+               author's measurements of the historical runs: correctness against SkillRet labels, latency,
+               token counts and the cost computed from the public price (USD 0.042 per million input tokens,
+               research_core/configs/r4_typesafe_price_snapshot.json).
+
+5. MIT LICENCE OF SRA-BENCH (as published at the URL above)
+-----------------------------------------------------------
+  MIT License
+
+  Copyright (c) 2026 Weihang Su
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.

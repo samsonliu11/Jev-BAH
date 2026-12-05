@@ -1,0 +1,71 @@
+{
+  "dropped_fields": {
+    "completion_finished_at_utc": "timestamp",
+    "finished_at_utc": "timestamp",
+    "jev_latency_meaning": "constant text",
+    "jev_selected": "Jev output (not redistributed)",
+    "ledger_request_key": "request identity digest (not needed offline)",
+    "online_decision_chain": "process seal (not needed offline)",
+    "online_finished_at_utc": "timestamp",
+    "online_selected": "equals the Jev output on routed tasks",
+    "started_at_utc": "timestamp"
+  },
+  "evidence_class": "HISTORICAL LIVE RECORDS (derived; not re-executable provider responses)",
+  "files": {
+    "../models/CALIBRATION_600_calibrated_model.json": {
+      "sha256": "6fb929db089a88b2048c3b234f27166be69e6968665afecaf12cd110a477111a",
+      "source_sha256": "6fb929db089a88b2048c3b234f27166be69e6968665afecaf12cd110a477111a",
+      "verbatim": true
+    },
+    "CALIBRATION_600_paired_derived.jsonl": {
+      "records": 600,
+      "sha256": "7c2ba4bf0c7b81462ce88464286a787631a6bcdceeff23593d6522f113986f23",
+      "source_sha256": "18eb0217f728507257d036211debd6bcb6160e4c3e139d0ad58d898e32b18ee9"
+    },
+    "FINAL_1000_evaluation.json": {
+      "sha256": "a46d291a9c28f41893f3476e1db3199c7db3d4e2b572d766e1dd7d00c962f5eb",
+      "source_sha256": "a46d291a9c28f41893f3476e1db3199c7db3d4e2b572d766e1dd7d00c962f5eb",
+      "verbatim": true
+    },
+    "FINAL_1000_frozen_routes.json": {
+      "sha256": "72a41f368bd1c42be4b9199541e67eab0fa775c3fec6fd5411dcd2f9508fa6af",
+      "source_sha256": "72a41f368bd1c42be4b9199541e67eab0fa775c3fec6fd5411dcd2f9508fa6af",
+      "verbatim": true
+    },
+    "FINAL_1000_paired_derived.jsonl": {
+      "records": 1000,
+      "sha256": "28d98173cb2ea2ed385dcc1eb197b1dc40d721b73da3510b575ed1836bc21319",
+      "source_sha256": "afd8c17a22b7e317eb7ee88633adde6c3092d7ccfff7a1c8c8f91c751369e7ba"
+    },
+    "FRESH_1000_confirmatory_analysis.json": {
+      "sha256": "48ba88632a16675bc4d46e8e1a8363af3845f131c33065c3b845be28d9f5eb94",
+      "source_sha256": "48ba88632a16675bc4d46e8e1a8363af3845f131c33065c3b845be28d9f5eb94",
+      "verbatim": true
+    },
+    "FRESH_1000_confirmatory_scores.json": {
+      "sha256": "8b9672a2bc26e5a2a63d05d39d77752a8c590a10d610b0b3269219c2b41fd64b",
+      "source_sha256": "8b9672a2bc26e5a2a63d05d39d77752a8c590a10d610b0b3269219c2b41fd64b",
+      "verbatim": true
+    },
+    "FRESH_1000_evaluation.json": {
+      "sha256": "0e4cdb082c82333fd089645e54a883b62eda15dbdb10b16bba8364d3cbd04049",
+      "source_sha256": "0e4cdb082c82333fd089645e54a883b62eda15dbdb10b16bba8364d3cbd04049",
+      "verbatim": true
+    },
+    "FRESH_1000_frozen_routes.json": {
+      "sha256": "992c2dd4d8a311c74912dff5d533715eb4b312c13f1e93a7a73d41fed504dd28",
+      "source_sha256": "992c2dd4d8a311c74912dff5d533715eb4b312c13f1e93a7a73d41fed504dd28",
+      "verbatim": true
+    },
+    "FRESH_1000_paired_derived.jsonl": {
+      "records": 1000,
+      "sha256": "b88ec3793b166409f8fa577531c2ade7a2adab48f388fc527f47fb62c4ed76f8",
+      "source_sha256": "5577fc855f9d74b0d8bd92a735d4c3d08807f86da3ed995cc1fcc19d844a1178"
+    },
+    "RUN_SUMMARIES.json": {
+      "fields": "aggregate receipt fields only",
+      "sha256": "3d6736b542c4e4de5ac09c2905a126faccd5d985cd49f53ab5c3f60384e4b252"
+    }
+  },
+  "schema": "jev-bah-public-frozen-records-1"
+}

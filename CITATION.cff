@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+title: "Jev-BAH"
+abstract: >-
+  Research software for budget-aware agent skill selection. Hybrid retrieval (BM25 and MiniLM dense retrieval
+  fused by reciprocal rank fusion) produces a candidate set; an agreement gate routes each task either to the
+  retrieval choice or to one request to the TypeSafe Jev model, with every paid request accounted in a budget
+  ledger. The release recomputes the reported CALIBRATION_600, FINAL_1000 and FRESH_1000 results from frozen
+  records and can run new Fake Provider or Live experiments.
+authors:
+  - family-names: Liu
+    given-names: Samson
+    orcid: "https://orcid.org/0009-0004-8868-022X"
+    affiliation: "University of Alberta"
+version: "1.0.0rc5"
+license: Apache-2.0
+repository-code: "https://github.com/samsonliu11/Jev-BAH"
+keywords:
+  - agent skill selection
+  - hybrid retrieval
+  - reciprocal rank fusion
+  - value of computation
+  - cost-aware routing
+  - reproducibility
+references:
+  - type: unpublished
+    title: "Jev-BAH: Budget-Aware Hybrid Retrieval for Cost-Efficient Agent Skill Selection"
+    authors:
+      - family-names: Liu
+        given-names: Samson
+        orcid: "https://orcid.org/0009-0004-8868-022X"
+        affiliation: "University of Alberta"
+    notes: "Research manuscript; not yet published."
